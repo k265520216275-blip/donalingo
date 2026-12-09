@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark'; } catch (e) {}
+  </script>
+  <title>Trái Đất Xanh – Học Khoa học Trái Đất & Môi trường</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%231cb0f6'/><path d='M7 11c3-1 5 1 6 3s-1 4 1 6 1 5-1 6c-3-1-7-5-7-10 0-2 0-4 1-5Zm13-6c2 1 1 3 3 4s4 0 5 2c1 3 0 6-2 8-1-2-3-2-4-4s1-4-1-5-3-3-1-5Z' fill='%2358cc02'/></svg>">
+  <link rel="stylesheet" href="styles.css?v=11">
+</head>
+<body>
+  <div class="app">
+    <!-- Thanh điều hướng -->
+    <nav class="sidenav" aria-label="Điều hướng chính">
+      <a class="brand" href="#learn" data-nav="learn"><svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#1cb0f6"/><path d="M7 11c3-1 5 1 6 3s-1 4 1 6 1 5-1 6c-3-1-7-5-7-10 0-2 0-4 1-5Zm13-6c2 1 1 3 3 4s4 0 5 2c1 3 0 6-2 8-1-2-3-2-4-4s1-4-1-5-3-3-1-5Z" fill="#58cc02"/></svg><span class="brand-text">trái đất xanh</span></a>
+      <ul class="nav-list">
+        <li><a href="#learn" data-nav="learn"><span class="nav-ico" data-ic="home"></span><span>Học</span></a></li>
+        <li><a href="#review" data-nav="review"><span class="nav-ico" data-ic="repeat"></span><span>Ôn tập</span><span class="nav-badge" id="reviewBadge" hidden></span></a></li>
+        <li><a href="#exam" data-nav="exam"><span class="nav-ico" data-ic="exam"></span><span>Kiểm tra</span></a></li>
+        <li><a href="#notes" data-nav="notes"><span class="nav-ico" data-ic="book"></span><span>Sổ tay</span></a></li>
+        <li><a href="#models" data-nav="models"><span class="nav-ico" data-ic="cube"></span><span>Mô hình 3D</span></a></li>
+        <li id="adminNav" hidden><a href="#admin" data-nav="admin"><span class="nav-ico" data-ic="users"></span><span>Quản trị</span><span class="nav-badge" id="adminBadge" hidden></span></a></li>
+        <li><button type="button" class="nav-btn" id="openSettings"><span class="nav-ico" data-ic="sliders"></span><span>Cài đặt</span></button></li>
+      </ul>
+    </nav>
+
+    <main class="main" id="main" tabindex="-1">
+      <header class="topstats" aria-label="Thành tích">
+        <span class="stat stat-streak" title="Chuỗi ngày học"><span data-ic="flame"></span> <b id="statStreak">0</b><span class="sr-only"> ngày liên tiếp</span></span>
+        <span class="stat stat-xp" title="Tổng điểm kinh nghiệm"><span data-ic="zap"></span> <b id="statXp">0</b><span class="sr-only"> XP</span></span>
+        <span class="stat stat-done" title="Số bài đã hoàn thành"><span data-ic="crown"></span> <b id="statDone">0</b><span class="sr-only"> bài đã học</span></span>
+      </header>
+      <div id="view" class="view"></div>
+    </main>
+
+    <aside class="sidepanel" aria-label="Tiến độ">
+      <div id="sidepanel"></div>
+    </aside>
+  </div>
+
+  <!-- Màn hình học/ôn/kiểm tra toàn màn hình -->
+  <section id="stage" class="stage" hidden aria-live="polite"></section>
+
+  <!-- Cài đặt -->
+  <dialog id="settingsDialog" aria-labelledby="settingsTitle" closedby="any">
+    <form method="dialog" class="dlg">
+      <h1 id="settingsTitle">Cài đặt</h1>
+      <section class="account-box" aria-labelledby="accountTitle">
+        <h2 id="accountTitle" class="field-label">Tài khoản</h2>
+        <p id="accountName"></p>
+        <div class="account-actions">
+          <button type="button" class="btn btn-secondary" id="pwBtn"><span data-ic="key"></span>Đổi mật khẩu</button>
+          <button type="button" class="btn btn-secondary" id="logoutBtn"><span data-ic="logout"></span>Đăng xuất</button>
+        </div>
+      </section>
+      <fieldset class="seg">
+        <legend>Giao diện</legend>
+        <label><input type="radio" name="theme" value="light dark"> <span>Theo hệ thống</span></label>
+        <label><input type="radio" name="theme" value="light"> <span>Sáng</span></label>
+        <label><input type="radio" name="theme" value="dark"> <span>Tối</span></label>
+      </fieldset>
+      <label class="switch-row"><input type="checkbox" id="soundToggle"> <span>Âm thanh khi trả lời</span></label>
+      <label class="switch-row">Mục tiêu mỗi ngày
+        <select id="goalSelect">
+          <option value="20">20 XP – Nhẹ nhàng</option>
+          <option value="50">50 XP – Đều đặn</option>
+          <option value="100">100 XP – Nghiêm túc</option>
+          <option value="200">200 XP – Ôn thi cấp tốc</option>
+        </select>
+      </label>
+      <p class="muted small" id="saveInfo"></p>
+      <div class="dlg-actions">
+        <button type="button" class="btn btn-ghost-danger" id="resetBtn">Xóa toàn bộ tiến độ</button>
+        <button value="close" class="btn btn-primary" autofocus>Xong</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Đổi mật khẩu -->
+  <dialog id="pwDialog" aria-labelledby="pwTitle" closedby="any">
+    <form class="dlg" id="pwForm" novalidate>
+      <h1 id="pwTitle">Đổi mật khẩu</h1>
+      <label class="auth-field"><span>Mật khẩu hiện tại</span><input name="current" type="password" autocomplete="current-password" required></label>
+      <label class="auth-field"><span>Mật khẩu mới</span><input name="next" type="password" autocomplete="new-password" minlength="6" required><small>Ít nhất 6 ký tự</small></label>
+      <label class="auth-field"><span>Nhập lại mật khẩu mới</span><input name="next2" type="password" autocomplete="new-password" minlength="6" required></label>
+      <p class="auth-msg" role="alert" hidden></p>
+      <div class="dlg-actions">
+        <button type="button" class="btn btn-secondary" data-close>Quay lại</button>
+        <button type="submit" class="btn btn-primary">Lưu mật khẩu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Quản trị: đặt lại mật khẩu thành viên -->
+  <dialog id="resetDialog" aria-labelledby="resetTitle" closedby="any">
+    <form class="dlg" id="resetForm" novalidate>
+      <h1 id="resetTitle">Đặt lại mật khẩu</h1>
+      <p id="resetText" class="muted"></p>
+      <label class="auth-field"><span>Mật khẩu mới</span><input name="password" type="text" autocomplete="off" minlength="6" required><small>Ít nhất 6 ký tự. Gửi mật khẩu này cho thành viên để họ đăng nhập rồi tự đổi</small></label>
+      <p class="auth-msg" role="alert" hidden></p>
+      <div class="dlg-actions">
+        <button type="button" class="btn btn-secondary" data-close>Quay lại</button>
+        <button type="submit" class="btn btn-primary">Đặt lại</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Hộp xác nhận dùng chung -->
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle" closedby="any">
+    <form method="dialog" class="dlg">
+      <h1 id="confirmTitle">Xác nhận</h1>
+      <p id="confirmText"></p>
+      <div class="dlg-actions">
+        <button value="cancel" class="btn btn-secondary" autofocus>Quay lại</button>
+        <button value="ok" class="btn btn-danger" id="confirmOk">Đồng ý</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="content/c1-c2.js"></script>
+  <script src="content/c3-c4.js"></script>
+  <script src="content/c5-c6.js"></script>
+  <script src="content/bank.js"></script>
+  <script src="models3d/meta.js?v=22"></script>
+  <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+  <script type="module" src="models3d/index.js?v=24"></script>
+  <script src="app.js?v=8"></script>
+</body>
+</html>

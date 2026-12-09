@@ -1,0 +1,13 @@
+{
+  "name": "trai-dat-xanh-tai-khoan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web học Khoa học Trái Đất & Môi trường, bản có tài khoản và quản trị thành viên",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

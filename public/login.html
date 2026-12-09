@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark'; } catch (e) {}
+  </script>
+  <title>Đăng nhập – Trái Đất Xanh</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%231cb0f6'/><path d='M7 11c3-1 5 1 6 3s-1 4 1 6 1 5-1 6c-3-1-7-5-7-10 0-2 0-4 1-5Zm13-6c2 1 1 3 3 4s4 0 5 2c1 3 0 6-2 8-1-2-3-2-4-4s1-4-1-5-3-3-1-5Z' fill='%2358cc02'/></svg>">
+  <link rel="stylesheet" href="styles.css?v=11">
+</head>
+<body class="auth-page">
+  <main class="auth">
+    <a class="auth-brand" href="/login.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#1cb0f6"/><path d="M7 11c3-1 5 1 6 3s-1 4 1 6 1 5-1 6c-3-1-7-5-7-10 0-2 0-4 1-5Zm13-6c2 1 1 3 3 4s4 0 5 2c1 3 0 6-2 8-1-2-3-2-4-4s1-4-1-5-3-3-1-5Z" fill="#58cc02"/></svg><span>trái đất xanh</span></a>
+    <p class="auth-lead">Học Khoa học Trái Đất &amp; Môi trường theo từng bài nhỏ</p>
+
+    <div class="auth-card">
+      <div class="auth-tabs" role="tablist" aria-label="Chọn thao tác">
+        <button type="button" role="tab" id="tabLogin" aria-controls="formLogin" aria-selected="true">Đăng nhập</button>
+        <button type="button" role="tab" id="tabRegister" aria-controls="formRegister" aria-selected="false" tabindex="-1">Đăng ký</button>
+      </div>
+
+      <form id="formLogin" role="tabpanel" aria-labelledby="tabLogin" class="auth-form" novalidate>
+        <label class="auth-field"><span>Tên đăng nhập</span>
+          <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+        <label class="auth-field"><span>Mật khẩu</span>
+          <input name="password" type="password" autocomplete="current-password" required></label>
+        <p class="auth-msg" role="alert" hidden></p>
+        <button class="btn btn-primary btn-wide" type="submit">Đăng nhập</button>
+      </form>
+
+      <form id="formRegister" role="tabpanel" aria-labelledby="tabRegister" class="auth-form" hidden novalidate>
+        <label class="auth-field"><span>Họ tên</span>
+          <input name="name" autocomplete="name" maxlength="60" required></label>
+        <label class="auth-field"><span>Tên đăng nhập</span>
+          <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="32" pattern="[a-z0-9._\-]{3,32}" required>
+          <small>3–32 ký tự: chữ thường không dấu, số, dấu chấm, gạch dưới, gạch ngang</small></label>
+        <label class="auth-field"><span>Mật khẩu</span>
+          <input name="password" type="password" autocomplete="new-password" minlength="6" required>
+          <small>Ít nhất 6 ký tự</small></label>
+        <label class="auth-field"><span>Nhập lại mật khẩu</span>
+          <input name="password2" type="password" autocomplete="new-password" minlength="6" required></label>
+        <p class="auth-msg" role="alert" hidden></p>
+        <button class="btn btn-blue btn-wide" type="submit">Gửi đăng ký</button>
+        <p class="muted small auth-note">Tài khoản mới cần quản trị viên duyệt trước khi dùng được.</p>
+      </form>
+    </div>
+  </main>
+  <script src="login.js?v=1"></script>
+</body>
+</html>
