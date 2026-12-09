@@ -86,8 +86,10 @@ const publicUser = (u) => ({ id: u.id, username: u.username, name: u.name, role:
 
 /* ---------- Chặn đoán mật khẩu: 8 lần sai trong 10 phút ---------- */
 const fails = new Map();
-const clientIp = (req) => (TRUST_PROXY && String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()) || req.socket.remoteAddress;
-const secure = (req) => (req && (req.socket.encrypted || (TRUST_PROXY && req.headers['x-forwarded-proto'] === 'https')) ? '; Secure' : '');
+const clientIp = (req) => (TRUST_PROXY && (req.headers['cf-connecting-ip'] || String(req.headers['x-forwarded-for'] || '').split(',')[0].trim())) || req.socket.remoteAddress;
+// Yêu cầu gửi thẳng từ chính máy chủ (không qua đường hầm hay proxy)
+const isLocalDirect = (req) => ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress) && !req.headers['cf-connecting-ip'] && !req.headers['x-forwarded-for'] && !req.headers['cf-ray'];
+const secure = (req) => (req && (req.socket.encrypted || (TRUST_PROXY && (req.headers['x-forwarded-proto'] === 'https' || /"scheme":"https"/.test(req.headers['cf-visitor'] || '')))) ? '; Secure' : '');
 const failKey = (req, name) => `${clientIp(req)}|${name}`;
 function tooMany(key) { const f = fails.get(key); return f && f.n >= 8 && Date.now() - f.t < 10 * 60e3; }
 function addFail(key) { const f = fails.get(key); fails.set(key, f && Date.now() - f.t < 10 * 60e3 ? { n: f.n + 1, t: f.t } : { n: 1, t: Date.now() }); }
@@ -118,7 +120,8 @@ function api(req, res, url) {
     if (!name) return fail(res, 400, 'Hãy nhập họ tên');
     if (pw.length < 6) return fail(res, 400, 'Mật khẩu cần ít nhất 6 ký tự');
     if (users.some((u) => u.username === username)) return fail(res, 409, 'Tên đăng nhập đã có người dùng');
-    const first = FIRST_IS_ADMIN && users.length === 0; // tài khoản đầu tiên là quản trị viên (chỉ khi chưa đặt ADMIN_USERNAME)
+    // tài khoản đầu tiên là quản trị viên, chỉ khi chưa đặt ADMIN_USERNAME và đăng ký ngay trên máy chủ (không qua Internet)
+    const first = FIRST_IS_ADMIN && users.length === 0 && isLocalDirect(req);
     const u = { id: crypto.randomUUID(), username, name, role: first ? 'admin' : 'member', status: first ? 'approved' : 'pending', createdAt: new Date().toISOString(), ...hashPassword(pw) };
     users.push(u); saveUsers();
     send(res, 200, { ok: true, status: u.status, role: u.role });
@@ -255,7 +258,7 @@ server.listen(PORT, '0.0.0.0', () => {
     for (const ni of list || []) if (ni.family === 'IPv4' && !ni.internal) console.log(`   Trong mạng nội bộ: http://${ni.address}:${PORT}`);
   }
   console.log(`\n   Tài khoản và tiến độ lưu tại: ${DATA_DIR}`);
-  if (FIRST_IS_ADMIN && !users.length) console.log('   Chưa có tài khoản nào: tài khoản đăng ký đầu tiên sẽ là quản trị viên.');
+  if (FIRST_IS_ADMIN && !users.length) console.log(`   Chưa có tài khoản nào: hãy mở http://localhost:${PORT} trên chính máy này và đăng ký, tài khoản đó sẽ là quản trị viên.`);
   if (ADMIN_USERNAME) console.log(`   Quản trị viên được tạo từ biến môi trường: @${ADMIN_USERNAME}`);
   console.log('   Nhấn Ctrl + C để tắt.\n');
 });
