@@ -65,6 +65,15 @@ Tệp này ghi lại những gì đã làm với web học và những quy ướ
 - Mặc định cổng 8081. Biến môi trường `DATA_DIR` cho phép dùng thư mục dữ liệu khác (dùng khi kiểm thử).
 - Đã kiểm thử tự động 35 bước: đăng ký, duyệt, khóa, mở khóa, đặt lại và đổi mật khẩu, chặn đoán mật khẩu, phân quyền, tiến độ tách riêng, xóa. Đã thử thêm giao diện trên trình duyệt.
 
+### Đợt 9: chia sẻ qua Internet
+- Mã nguồn lên GitHub, repo riêng tư `k265520216275-blip/trai-dat-xanh`. `.gitignore` loại `data/`.
+- Thêm `package.json` (`npm start`), `README.md`, `chia-se-internet.bat` (máy chủ + `cloudflared tunnel --url http://localhost:8081`).
+- `server.js`:
+  - Tài khoản đầu tiên chỉ thành quản trị viên khi đăng ký trực tiếp từ `localhost`, không qua proxy (hàm `isLocalDirect`).
+  - `TRUST_PROXY=1`: đọc IP từ `CF-Connecting-IP` hoặc `X-Forwarded-For`; cookie thêm `Secure` khi truy cập bằng HTTPS.
+  - `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_NAME`: tạo sẵn quản trị viên khi chạy trên dịch vụ host. Khi đặt biến này, quy tắc tài khoản đầu tiên bị tắt.
+  - `/healthz` trả `{ok:true}` không cần đăng nhập.
+
 ## Quy ước cần giữ
 
 ### Nội dung
@@ -97,6 +106,8 @@ Tệp này ghi lại những gì đã làm với web học và những quy ướ
 - POST/PUT mới đọc body qua `readBody`, để giữ kiểm tra `application/json`.
 - Tệp nào cần mở khi chưa đăng nhập thì thêm vào `PUBLIC_FILES` trong `server.js`. Đừng thêm tệp nội dung bài học vào đó.
 - Thay đổi cấu trúc `users.json` phải giữ tương thích với tài khoản cũ.
+
+- Không đưa `data/` lên Git. Không nới lỏng `isLocalDirect`: đó là chỗ chặn người lạ chiếm quyền quản trị qua Internet.
 
 ### Kỹ thuật
 - Mỗi lần sửa CSS hoặc JS, tăng số `?v=` của tệp đó trong `index.html` để trình duyệt nạp bản mới.

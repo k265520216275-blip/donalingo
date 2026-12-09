@@ -12,10 +12,29 @@ Bản này giống hệt web học trong thư mục `web` (bài học, ôn tập
    - Lần đầu, Windows có thể hỏi cho phép Node.js qua tường lửa. Hãy chọn **Private network** (mạng riêng).
 4. Bản này dùng cổng **8081**, nên chạy được cùng lúc với bản không tài khoản (cổng 8080). Muốn đổi cổng: `set PORT=3000` rồi `node server.js`.
 
+## Chia sẻ qua Internet (Cloudflare Tunnel)
+
+Dùng khi muốn người ở xa (không cùng Wi‑Fi) vào học. Dữ liệu vẫn nằm trên máy này.
+
+1. Đăng ký tài khoản quản trị viên trước, **ngay trên máy này** tại <http://localhost:8081>. Người vào qua Internet không thể trở thành quản trị viên đầu tiên.
+2. Nhấp đúp **`chia-se-internet.bat`**. Tệp này mở một cửa sổ máy chủ và một cửa sổ đường hầm.
+3. Trong cửa sổ đường hầm, tìm dòng có địa chỉ `https://....trycloudflare.com`. Đó là đường dẫn gửi cho mọi người.
+4. Muốn ngừng chia sẻ: đóng cả hai cửa sổ.
+
+Lưu ý:
+- Đường dẫn **đổi mỗi lần chạy lại**. Muốn đường dẫn cố định cần tài khoản Cloudflare và một tên miền riêng.
+- Máy phải bật và hai cửa sổ phải mở thì người khác mới vào được.
+- Máy cần cài `cloudflared` (đã cài trên máy này). Máy khác cài bằng: `winget install --id Cloudflare.cloudflared`.
+- Đừng chạy `start.bat` cùng lúc với `chia-se-internet.bat`, vì cả hai cùng dùng cổng 8081.
+
+## Mã nguồn trên GitHub
+
+Mã nguồn được lưu ở repo **riêng tư** `k265520216275-blip/trai-dat-xanh`. Thư mục `data/` không được đưa lên. Sau khi sửa mã, đẩy lên bằng `git add -A`, `git commit -m "..."`, `git push` trong thư mục này.
+
 ## Tài khoản
 
 ### Bước đầu tiên: tạo quản trị viên
-- **Tài khoản đăng ký đầu tiên tự động là quản trị viên** và dùng được ngay.
+- **Tài khoản đầu tiên đăng ký ngay trên máy này (localhost) tự động là quản trị viên** và dùng được ngay. Đăng ký qua mạng LAN hay Internet thì luôn ở trạng thái chờ duyệt.
 - Vì vậy, sau khi chạy `start.bat` lần đầu, hãy tự đăng ký ngay trên máy này trước khi gửi địa chỉ cho người khác.
 - Cửa sổ đen sẽ báo "Chưa có tài khoản nào" cho tới khi có người đăng ký.
 
@@ -42,7 +61,8 @@ Trong **Cài đặt** có tên tài khoản, nút **Đổi mật khẩu** và **
 - Mật khẩu được băm bằng scrypt, máy chủ không lưu mật khẩu gốc.
 - Phiên đăng nhập kéo dài 30 ngày.
 - Sai mật khẩu 8 lần trong 10 phút thì bị chặn đăng nhập 10 phút.
-- Web chạy bằng HTTP thường, phù hợp với mạng nội bộ tin cậy (lớp học, nhà). Không nên mở thẳng ra Internet.
+- Trong mạng nội bộ, web chạy bằng HTTP thường. Khi chia sẻ qua Cloudflare Tunnel, người dùng truy cập bằng HTTPS và cookie đăng nhập chỉ gửi qua HTTPS.
+- Không mở cổng 8081 thẳng ra Internet trên modem. Hãy dùng `chia-se-internet.bat`.
 
 ## Dữ liệu được lưu ở đâu?
 
