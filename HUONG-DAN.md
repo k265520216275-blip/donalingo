@@ -12,7 +12,7 @@ Khi mở web (hoặc ngay sau khi đăng nhập), màn hình đầu tiên là **
 |---|---|---|
 | Khoa học Trái Đất & Môi trường | 6 file PDF chương và 2 phiếu học tập trong thư mục dự án. Có 39 mô hình 3D | 6 |
 | Kinh tế chính trị Mác – Lênin | Tự soạn theo khung giáo trình của Bộ GD&ĐT dành cho bậc đại học hệ không chuyên lý luận chính trị (NXB Chính trị quốc gia Sự thật, 2021) | 6 |
-| Giải tích 1 | Tự soạn theo đề cương học phần Giải tích I (MI1111) của Đại học Bách khoa Hà Nội. Ký hiệu toán hiển thị bằng font toán (Cambria Math có sẵn trên Windows) | 4 |
+| Giải tích 1 | Tự soạn theo mục lục giáo trình "Giải tích 1" (5 chương: hàm số, giới hạn và liên tục, đạo hàm và vi phân, tích phân, chuỗi). Ký hiệu toán hiển thị bằng font toán (Cambria Math có sẵn trên Windows) | 5 |
 | Pháp luật đại cương | Tự soạn theo khung giáo trình Pháp luật đại cương cho sinh viên không chuyên luật, cập nhật luật hiện hành | 6 |
 | Đại số tuyến tính | Theo mục lục "Bài giảng đại số tuyến tính" (3 chương). Lý thuyết theo 26 dạng lấy từ bộ ôn tập OnTap_DSTT tự soạn trước đó, thêm bài Hệ Cramer và hệ thuần nhất; 196 câu hỏi, mỗi bài ít nhất 7 câu. Công thức hiển thị bằng KaTeX | 3 |
 

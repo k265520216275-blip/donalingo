@@ -12,7 +12,7 @@ Chạy bằng Node.js, **không cần cài thư viện nào**. Dữ liệu lưu 
 |---|---|---|---|---|
 | 🌏 Khoa học Trái Đất & Môi trường | Bài giảng 6 chương của học phần, kèm 39 mô hình 3D | 6 | 41 | 305 |
 | 📕 Kinh tế chính trị Mác – Lênin | Giáo trình Bộ GD&ĐT cho bậc đại học hệ không chuyên lý luận chính trị (NXB Chính trị quốc gia Sự thật, 2021) | 6 | 36 | 301 |
-| 📐 Giải tích 1 | Đề cương học phần Giải tích I (MI1111) của Đại học Bách khoa Hà Nội | 4 | 25 | 210 |
+| 📐 Giải tích 1 | Mục lục giáo trình "Giải tích 1": hàm số một biến, giới hạn và liên tục, đạo hàm và vi phân, tích phân, chuỗi (số, hàm, luỹ thừa, Fourier) | 5 | 31 | 274 |
 | ⚖️ Pháp luật đại cương | Khung giáo trình Pháp luật đại cương cho sinh viên không chuyên luật, cập nhật luật hiện hành (Hiến pháp sửa đổi 2025, BLDS 2015, BLHS 2015 sửa đổi, Bộ luật Lao động 2019…) | 6 | 36 | 300 |
 | 🧮 Đại số tuyến tính | Mục lục "Bài giảng đại số tuyến tính" (3 chương). Lý thuyết và câu hỏi lấy từ bộ ôn tập tác giả tự soạn, bổ sung bài Hệ Cramer và hệ thuần nhất, công thức hiển thị bằng KaTeX | 3 | 27 | 196 |
 
@@ -110,6 +110,11 @@ GHI-CHU-SUA-DOI.md      Lịch sử thay đổi và quy ước khi sửa
 HTML, CSS, JavaScript thuần (không framework) · Node.js `http` · three.js cho mô hình 3D · KaTeX cho công thức · lưu trữ bằng tệp JSON.
 
 ## Nhật ký cập nhật
+
+**Giải tích 1 theo mục lục mới**
+- Xếp lại thành 5 chương: Hàm số một biến số thực · Giới hạn và sự liên tục · Đạo hàm và vi phân · Tích phân · Chuỗi.
+- Thêm 13 bài mới: cách biểu thị hàm số, biến đổi và kết hợp hàm, hàm chẵn/lẻ/tuần hoàn/đơn điệu, hàm ngược, quy tắc giới hạn và định nghĩa ε–δ, giới hạn tại vô cực và tiệm cận ngang, tính công, cùng 6 bài chương Chuỗi (chuỗi số, chuỗi dương, chuỗi đan dấu, dãy hàm và chuỗi hàm, chuỗi luỹ thừa, chuỗi Fourier).
+- Bỏ phần hàm nhiều biến và sup/inf vì không có trong mục lục. Các bài cũ được giữ nguyên mã nên tiến độ đã học không mất.
 
 **Đại số tuyến tính**
 - Thêm môn, xếp theo mục lục "Bài giảng đại số tuyến tính": 3 chương, lý thuyết theo dạng, công thức LaTeX hiển thị bằng KaTeX đóng gói sẵn.

@@ -79,7 +79,7 @@ Tệp này ghi lại những gì đã làm với web học và những quy ướ
 - **Nhiều môn.** Mỗi chương có trường `subject` (mặc định `'tdmt'`). Danh sách môn nằm trong mảng `SUBJECTS` đầu `app.js`:
   - `tdmt` Khoa học Trái Đất & Môi trường (c1–c6, có mô hình 3D)
   - `ktct` Kinh tế chính trị Mác – Lênin (k1–k6, `content/ktct-*.js`)
-  - `gt1` Giải tích 1 (g1–g4, `content/gt1-*.js`)
+  - `gt1` Giải tích 1 (g1–g5, `content/gt1.js`)
   - `pldc` Pháp luật đại cương (p1–p6, `content/pldc-*.js`)
 - `UNITS`, `LESSONS` chỉ chứa chương và bài của môn đang chọn (`useSubject`). `ALL_UNITS`, `ALL_LESSONS`, `QUESTIONS` chứa mọi môn. Ôn tập, kiểm tra, lịch sử điểm, sổ tay, số bài đã học tính theo môn. XP, chuỗi ngày, mục tiêu ngày tính chung. Môn đang chọn lưu ở `S.settings.subject`.
 - **Màn hình chọn môn** `#mon`: mở đầu tiên khi vào web (hash rỗng) và ngay sau khi đăng nhập. Màn hình này ẩn thanh menu, khung bên phải. Trong lúc học, thanh "môn · Đổi môn" phía trên dẫn về `#mon`. Mục Mô hình 3D chỉ hiện ở môn `tdmt`.
@@ -100,6 +100,16 @@ Tệp này ghi lại những gì đã làm với web học và những quy ướ
 - Câu hỏi bổ sung: `content/dstt-them-a.js` (chương 1, 3) và `content/dstt-them-b.js` (chương 2) đẩy thêm vào `quiz` của từng bài để bài nào cũng có ít nhất 7 câu. Tổng 196 câu.
 - `dstt-1-3.js` không còn sinh lại bằng bộ chuyển đổi: biểu tượng một số bài đã sửa tay (d1l2, d1l3, d2l7, d3l3, d3l4, d3l7).
 - Unslop chỉnh nhẹ: `SUBJECTS[].icon` giờ là tên biểu tượng nét (earth, coins, spline, scale, grid) vẽ bằng `ic()`; tiêu đề "Chọn môn học"; chỉ môn đang học có nút xanh; ghi chú thử nghiệm bỏ khung viền.
+
+### Đợt 13: Giải tích 1 theo mục lục giáo trình mới (5 chương)
+- Gộp `gt1-1-2.js` và `gt1-3-4.js` thành một tệp `content/gt1.js` (đã xoá hai tệp cũ), dựng bằng một script một lần:
+  - g1 Hàm số một biến số thực: g1n1, g1l2, g1n2, g1n3, g1n4
+  - g2 Giới hạn và sự liên tục: g1l3, g1l4, g2n1, g1l6, g2n2, g1l5 (ngân hàng câu cũ của chương g1)
+  - g3 Đạo hàm và vi phân: g2l1–g2l4, g2l6, g2l5, g2l7 (ngân hàng cũ g2)
+  - g4 Tích phân: g3l4, g3l1, g3l2, g3l6, g4n1 (tính công), g3l3, g3l5 (ngân hàng cũ g3)
+  - g5 Chuỗi: g5n1–g5n6 (ngân hàng mới)
+- Mã bài cũ giữ nguyên (g1l*, g2l*, g3l* nay nằm ở chương khác) để tiến độ không mất; bài mới có mã `*n*`. Mã chương g1–g5 đổi nghĩa, nên lịch sử đề kiểm tra cũ của môn Giải tích có thể hiện tên chương khác.
+- Bỏ bài g1l1 (sup/inf) và toàn bộ chương hàm nhiều biến (g4 cũ) vì không có trong mục lục.
 
 ## Quy ước cần giữ
 
@@ -222,7 +232,7 @@ Tệp này ghi lại những gì đã làm với web học và những quy ướ
 - **Nhiều môn.** Mỗi chương có trường `subject` (mặc định `'tdmt'`). Danh sách môn nằm trong mảng `SUBJECTS` đầu `app.js`:
   - `tdmt` Khoa học Trái Đất & Môi trường (c1–c6, có mô hình 3D)
   - `ktct` Kinh tế chính trị Mác – Lênin (k1–k6, `content/ktct-*.js`)
-  - `gt1` Giải tích 1 (g1–g4, `content/gt1-*.js`)
+  - `gt1` Giải tích 1 (g1–g5, `content/gt1.js`)
   - `pldc` Pháp luật đại cương (p1–p6, `content/pldc-*.js`)
 - `UNITS`, `LESSONS` chỉ chứa chương và bài của môn đang chọn (`useSubject`). `ALL_UNITS`, `ALL_LESSONS`, `QUESTIONS` chứa mọi môn. Ôn tập, kiểm tra, lịch sử điểm, sổ tay, số bài đã học tính theo môn. XP, chuỗi ngày, mục tiêu ngày tính chung. Môn đang chọn lưu ở `S.settings.subject`.
 - **Màn hình chọn môn** `#mon`: mở đầu tiên khi vào web (hash rỗng) và ngay sau khi đăng nhập. Màn hình này ẩn thanh menu, khung bên phải. Trong lúc học, thanh "môn · Đổi môn" phía trên dẫn về `#mon`. Mục Mô hình 3D chỉ hiện ở môn `tdmt`.
@@ -357,7 +367,7 @@ Tệp này ghi lại những gì đã làm với web học và những quy ướ
 - **Nhiều môn.** Mỗi chương có trường `subject` (mặc định `'tdmt'`). Danh sách môn nằm trong mảng `SUBJECTS` đầu `app.js`:
   - `tdmt` Khoa học Trái Đất & Môi trường (c1–c6, có mô hình 3D)
   - `ktct` Kinh tế chính trị Mác – Lênin (k1–k6, `content/ktct-*.js`)
-  - `gt1` Giải tích 1 (g1–g4, `content/gt1-*.js`)
+  - `gt1` Giải tích 1 (g1–g5, `content/gt1.js`)
   - `pldc` Pháp luật đại cương (p1–p6, `content/pldc-*.js`)
 - `UNITS`, `LESSONS` chỉ chứa chương và bài của môn đang chọn (`useSubject`). `ALL_UNITS`, `ALL_LESSONS`, `QUESTIONS` chứa mọi môn. Ôn tập, kiểm tra, lịch sử điểm, sổ tay, số bài đã học tính theo môn. XP, chuỗi ngày, mục tiêu ngày tính chung. Môn đang chọn lưu ở `S.settings.subject`.
 - **Màn hình chọn môn** `#mon`: mở đầu tiên khi vào web (hash rỗng) và ngay sau khi đăng nhập. Màn hình này ẩn thanh menu, khung bên phải. Trong lúc học, thanh "môn · Đổi môn" phía trên dẫn về `#mon`. Mục Mô hình 3D chỉ hiện ở môn `tdmt`.
