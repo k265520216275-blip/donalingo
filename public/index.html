@@ -7,15 +7,15 @@
   <script>
     try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark'; } catch (e) {}
   </script>
-  <title>Trái Đất Xanh – Học Khoa học Trái Đất & Môi trường</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%231cb0f6'/><path d='M7 11c3-1 5 1 6 3s-1 4 1 6 1 5-1 6c-3-1-7-5-7-10 0-2 0-4 1-5Zm13-6c2 1 1 3 3 4s4 0 5 2c1 3 0 6-2 8-1-2-3-2-4-4s1-4-1-5-3-3-1-5Z' fill='%2358cc02'/></svg>">
-  <link rel="stylesheet" href="styles.css?v=11">
+  <title>donalingo – Học lý thuyết theo từng bài nhỏ</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2358cc02'/><path d='M20 7v18M20 16.5a5.5 5.5 0 1 1-5.5-5.5c2.4 0 4.6 1.6 5.5 3.6' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
   <div class="app">
     <!-- Thanh điều hướng -->
     <nav class="sidenav" aria-label="Điều hướng chính">
-      <a class="brand" href="#learn" data-nav="learn"><svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#1cb0f6"/><path d="M7 11c3-1 5 1 6 3s-1 4 1 6 1 5-1 6c-3-1-7-5-7-10 0-2 0-4 1-5Zm13-6c2 1 1 3 3 4s4 0 5 2c1 3 0 6-2 8-1-2-3-2-4-4s1-4-1-5-3-3-1-5Z" fill="#58cc02"/></svg><span class="brand-text">trái đất xanh</span></a>
+      <a class="brand" href="#learn" data-nav="learn"><svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#58cc02"/><path d="M20 7v18M20 16.5a5.5 5.5 0 1 1-5.5-5.5c2.4 0 4.6 1.6 5.5 3.6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg><span class="brand-text">donalingo</span></a>
       <ul class="nav-list">
         <li><a href="#learn" data-nav="learn"><span class="nav-ico" data-ic="home"></span><span>Học</span></a></li>
         <li><a href="#review" data-nav="review"><span class="nav-ico" data-ic="repeat"></span><span>Ôn tập</span><span class="nav-badge" id="reviewBadge" hidden></span></a></li>
@@ -25,6 +25,7 @@
         <li id="adminNav" hidden><a href="#admin" data-nav="admin"><span class="nav-ico" data-ic="users"></span><span>Quản trị</span><span class="nav-badge" id="adminBadge" hidden></span></a></li>
         <li><button type="button" class="nav-btn" id="openSettings"><span class="nav-ico" data-ic="sliders"></span><span>Cài đặt</span></button></li>
       </ul>
+      <p class="credit credit-side">© 2026 donalingo · Phát triển bởi <b>Thomas Doan</b> cho mục đích học tập và nghiên cứu</p>
     </nav>
 
     <main class="main" id="main" tabindex="-1">
@@ -33,7 +34,9 @@
         <span class="stat stat-xp" title="Tổng điểm kinh nghiệm"><span data-ic="zap"></span> <b id="statXp">0</b><span class="sr-only"> XP</span></span>
         <span class="stat stat-done" title="Số bài đã hoàn thành"><span data-ic="crown"></span> <b id="statDone">0</b><span class="sr-only"> bài đã học</span></span>
       </header>
+      <div class="subject-bar"><a class="subject-chip" href="#mon" title="Đổi môn học"><span id="subjectIcon" aria-hidden="true"></span><b id="subjectName"></b><span class="subject-change">Đổi môn</span></a></div>
       <div id="view" class="view"></div>
+      <p class="credit credit-main">© 2026 donalingo · Phát triển bởi <b>Thomas Doan</b> cho mục đích học tập và nghiên cứu</p>
     </main>
 
     <aside class="sidepanel" aria-label="Tiến độ">
@@ -126,9 +129,16 @@
   <script src="content/c3-c4.js"></script>
   <script src="content/c5-c6.js"></script>
   <script src="content/bank.js"></script>
+  <script src="content/ktct-1-2.js"></script>
+  <script src="content/ktct-3-4.js"></script>
+  <script src="content/ktct-5-6.js"></script>
+  <script src="content/gt1-1-2.js"></script>
+  <script src="content/gt1-3-4.js"></script>
+  <script src="content/pldc-1-3.js"></script>
+  <script src="content/pldc-4-6.js"></script>
   <script src="models3d/meta.js?v=22"></script>
   <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
   <script type="module" src="models3d/index.js?v=24"></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

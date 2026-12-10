@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title Trai Dat Xanh - Chia se qua Internet
+title donalingo - Chia se qua Internet
 cd /d "%~dp0"
 where cloudflared >nul 2>nul
 if errorlevel 1 (
@@ -15,7 +15,7 @@ if not exist data\users.json (
   exit /b 1
 )
 set TRUST_PROXY=1
-start "Trai Dat Xanh - may chu" cmd /k node server.js
+start "donalingo - may chu" cmd /k node server.js
 timeout /t 2 >nul
 echo.
 echo Dia chi de chia se la dong https://....trycloudflare.com hien ben duoi.

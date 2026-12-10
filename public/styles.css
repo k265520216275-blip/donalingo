@@ -1,4 +1,4 @@
-/* ===== Trái Đất Xanh – phong cách vui nhộn, bo tròn, nút 3D ===== */
+/* ===== donalingo – phong cách vui nhộn, bo tròn, nút 3D ===== */
 :root {
   color-scheme: light dark;
   &:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
@@ -502,3 +502,56 @@ dialog:modal { overscroll-behavior: contain; }
 .member-status[data-s="blocked"] { color: var(--red-t); }
 .member-acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .member-acts .btn { min-height: 40px; padding: 6px 14px; font-size: .9rem; }
+
+/* ===== Chọn môn học ===== */
+.subject-bar { max-width: 640px; margin: 16px auto 8px; }
+.subject-chip {
+  display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); background: var(--card);
+  border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 14px; padding: 8px 14px;
+}
+.subject-chip:hover { background: var(--soft); }
+.subject-chip b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.subject-change { color: var(--blue); font-weight: 700; font-size: .9rem; flex: none; }
+@media (max-width: 1100px) { .subject-bar { margin-top: 0; } }
+
+/* Màn hình chọn môn: ẩn khung học, chỉ còn danh sách môn */
+.picking .sidenav, .picking .sidepanel, .picking .topstats, .picking .subject-bar { display: none; }
+.picking .app { grid-template-columns: 1fr; }
+.picking .view { max-width: 680px; padding-top: 32px; }
+.pick-head { text-align: center; margin-bottom: 24px; }
+.pick-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--green-d); font-weight: 800; font-size: 1.6rem; margin-bottom: 18px; }
+.pick-brand svg { width: 40px; height: 40px; }
+.pick-head h1 { margin: 0 0 6px; }
+.pick-list { display: grid; gap: 14px; }
+.pick-card {
+  display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; font: inherit; color: var(--text); cursor: pointer;
+  background: var(--card); border: 2px solid var(--line); border-bottom-width: 5px; border-radius: var(--radius); padding: 18px;
+}
+.pick-card:hover { background: var(--soft); }
+.pick-card:active { transform: translateY(2px); border-bottom-width: 3px; }
+.pick-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.pick-card.is-last { border-color: color-mix(in srgb, var(--blue) 60%, transparent); }
+.pick-ico { font-size: 2.4rem; line-height: 1; flex: none; }
+.pick-body { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.pick-name { font-size: 1.15rem; }
+.pick-body .tile-row { gap: 10px; }
+.pick-go { flex: none; font-weight: 800; color: #fff; background: var(--green); border-bottom: 4px solid var(--green-d); border-radius: 14px; padding: 8px 14px; }
+@media (max-width: 640px) { .pick-go { display: none; } .pick-card { padding: 14px; } }
+
+/* Giải tích: ký hiệu toán dùng font toán học (Cambria Math có sẵn trên Windows) */
+.subj-gt1 { --math: "Cambria Math", "STIX Two Math", "STIX Two Text", "Latin Modern Math", Cambria, "Times New Roman", serif; }
+.subj-gt1 .formula { font-family: var(--math); font-weight: 400; font-size: 1.45rem; }
+.subj-gt1 :is(.stage-body, .notes-card) :is(.formula + p, .lead, .flow li, td, .gitem p, .bubble, .note, .q-text, .choice, .token, .blank, .ri-q, .ri-a, .match-col button) {
+  font-family: var(--math); font-variant-numeric: lining-nums;
+}
+.subj-gt1 :is(.stage-body, .notes-card) :is(.choice, .token, .match-col button) { font-weight: 400; font-size: 1.08em; }
+
+/* ===== Dòng ghi chủ quyền ===== */
+.credit { color: var(--muted); font-size: .78rem; line-height: 1.45; margin: 0; }
+.credit b { color: var(--text); font-weight: 700; }
+.credit-side { margin-top: auto; padding: 16px 12px 4px; border-top: 2px solid var(--line); }
+.credit-main { display: none; max-width: 640px; margin: 32px auto 0; text-align: center; }
+.auth-page { display: flex; flex-direction: column; }
+.auth-credit { text-align: center; padding: 0 16px 20px; margin-top: auto; }
+@media (max-width: 1100px) { .credit-side { display: none; } .credit-main { display: block; } }
+.picking .credit-main { display: block; }

@@ -1,17 +1,110 @@
-# Trái Đất Xanh – bản có tài khoản
+# donalingo
 
-Web học Khoa học Trái Đất & Môi trường: bài học, ôn tập, kiểm tra, sổ tay, 39 mô hình 3D, kèm đăng nhập, đăng ký và trang quản trị duyệt thành viên. Chỉ cần Node.js 20 trở lên, không có thư viện ngoài.
+Web học lý thuyết đại học theo kiểu Duolingo: mỗi chương chia thành nhiều bài nhỏ, học vài thẻ lý thuyết rồi luyện ngay bằng câu hỏi tương tác. Có ôn tập lặp lại ngắt quãng, đề kiểm tra chấm điểm, sổ tay tra cứu, mô hình 3D, cùng hệ thống tài khoản có quản trị viên duyệt thành viên.
 
-- Chạy trên máy: `npm start` (hoặc `start.bat`), mở http://localhost:8081
-- Hướng dẫn dùng: `HUONG-DAN.md`. Ghi chú kỹ thuật và quy ước: `GHI-CHU-SUA-DOI.md`.
+Chạy bằng Node.js, **không cần cài thư viện nào**. Dữ liệu lưu thành tệp JSON ngay trong thư mục dự án.
 
-## Biến môi trường khi triển khai
+## Các môn học
+
+| Môn | Nội dung soạn theo | Chương | Bài | Câu hỏi |
+|---|---|---|---|---|
+| 🌏 Khoa học Trái Đất & Môi trường | Bài giảng 6 chương của học phần, kèm 39 mô hình 3D | 6 | 41 | 305 |
+| 📕 Kinh tế chính trị Mác – Lênin | Giáo trình Bộ GD&ĐT cho bậc đại học hệ không chuyên lý luận chính trị (NXB Chính trị quốc gia Sự thật, 2021) | 6 | 36 | 301 |
+| 📐 Giải tích 1 | Đề cương học phần Giải tích I (MI1111) của Đại học Bách khoa Hà Nội | 4 | 25 | 210 |
+| ⚖️ Pháp luật đại cương | Khung giáo trình Pháp luật đại cương cho sinh viên không chuyên luật, cập nhật luật hiện hành (Hiến pháp sửa đổi 2025, BLDS 2015, BLHS 2015 sửa đổi, Bộ luật Lao động 2019…) | 6 | 36 | 300 |
+
+Nội dung được tự soạn thành bản tóm tắt theo khung chương trình của từng môn, không chép nguyên văn giáo trình. Hãy đối chiếu với giáo trình và bài giảng trên lớp trước khi thi.
+
+## Tính năng
+
+**Học**
+- Lộ trình từng chương: các bài nối tiếp nhau, mỗi chương kết thúc bằng một bài kiểm tra.
+- Thẻ lý thuyết nhiều dạng: khái niệm, sơ đồ các bước, bảng so sánh, ghi nhớ nhanh, công thức, mẹo nhớ.
+- Câu hỏi tương tác: trắc nghiệm, đúng/sai, điền từ, sắp xếp thứ tự, ghép cặp. Trả lời xong có giải thích ngay.
+- Môn Khoa học Trái Đất có 39 mô hình 3D tương tác (three.js): xoay, phóng to, bấm vào từng phần để xem chú thích.
+- Môn Giải tích 1 hiển thị ký hiệu toán bằng font toán học.
+
+**Ôn tập và kiểm tra**
+- Câu làm sai được đưa vào lịch ôn theo phương pháp lặp lại ngắt quãng (1 → 3 → 7 → 14 → 30 ngày).
+- Ôn nhanh theo chương, lật thẻ mẹo nhớ.
+- Đề kiểm tra 15 câu, 40 câu hoặc tự chọn chương, số câu và thời gian. Chấm thang điểm 10 và lưu lịch sử.
+- Sổ tay: toàn bộ lý thuyết theo chương, có tìm kiếm.
+
+**Động lực học**
+- XP, chuỗi ngày học, mục tiêu XP mỗi ngày, biểu đồ 7 ngày gần nhất.
+- Giao diện sáng/tối, có âm thanh và hiệu ứng (tôn trọng cài đặt giảm chuyển động).
+
+**Tài khoản**
+- Đăng ký, đăng nhập. Tài khoản mới phải chờ quản trị viên duyệt.
+- Trang quản trị: lọc thành viên chờ duyệt, đang dùng, đã khóa; duyệt, khóa, mở khóa, đặt lại mật khẩu, cấp quyền quản trị, xóa. Xem XP và số bài đã học của từng người.
+- Mỗi người có tiến độ riêng, đổi mật khẩu và đăng xuất trong Cài đặt.
+
+## Chạy trên máy
+
+Cần **Node.js 20** trở lên.
+
+```bash
+git clone https://github.com/k265520216275-blip/trai-dat-xanh.git
+cd trai-dat-xanh
+npm start
+```
+
+Trên Windows có thể nhấp đúp `start.bat`. Sau đó mở <http://localhost:8081>.
+
+- **Tài khoản đầu tiên đăng ký ngay trên máy chủ (localhost) sẽ là quản trị viên.** Hãy tự đăng ký trước khi cho người khác vào.
+- Máy khác cùng mạng Wi‑Fi/LAN vào bằng địa chỉ `http://<IP-máy-chủ>:8081` hiện trong cửa sổ dòng lệnh.
+
+## Chia sẻ qua Internet
+
+`chia-se-internet.bat` chạy máy chủ và mở một đường hầm Cloudflare (cần cài `cloudflared`), cho ra địa chỉ dạng `https://….trycloudflare.com`. Địa chỉ này đổi mỗi lần chạy lại, và máy chủ phải bật thì người khác mới vào được.
+
+Khi triển khai lên dịch vụ host chạy Node (Render, Railway, VPS…), dùng các biến môi trường:
 
 | Biến | Ý nghĩa |
 |---|---|
-| `PORT` | Cổng (dịch vụ host thường tự đặt) |
-| `DATA_DIR` | Thư mục lưu tài khoản và tiến độ; trỏ vào ổ đĩa lưu lâu dài, ví dụ `/var/data` |
-| `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_NAME` | Tạo sẵn quản trị viên lúc khởi động (mật khẩu từ 8 ký tự). Khi đã đặt, tài khoản đăng ký đầu tiên không còn tự thành quản trị viên |
-| `TRUST_PROXY=1` | Chạy sau proxy HTTPS: đọc IP thật và bật cookie Secure |
+| `PORT` | Cổng lắng nghe (mặc định 8081) |
+| `DATA_DIR` | Thư mục lưu tài khoản và tiến độ. Nên trỏ vào ổ đĩa lưu lâu dài |
+| `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_NAME` | Tạo sẵn quản trị viên lúc khởi động (mật khẩu từ 8 ký tự). Khi đặt các biến này, quy tắc "tài khoản đầu tiên là quản trị viên" bị tắt |
+| `TRUST_PROXY=1` | Chạy sau proxy HTTPS: đọc IP thật của người dùng và bật cookie `Secure` |
 
-Thư mục `data/` không được đưa lên Git.
+## Bảo mật
+
+- Mật khẩu băm bằng scrypt với muối riêng. Máy chủ không lưu mật khẩu gốc.
+- Phiên đăng nhập dùng cookie `HttpOnly`, `SameSite=Strict`. Trên đĩa chỉ lưu mã băm SHA‑256 của token.
+- Sai mật khẩu 8 lần trong 10 phút thì bị chặn đăng nhập 10 phút.
+- API ghi dữ liệu chỉ nhận `Content-Type: application/json` để chống gửi biểu mẫu chéo trang.
+- Chưa đăng nhập thì không tải được bất kỳ trang hay tệp nội dung nào, trừ trang đăng nhập.
+- Thư mục `data/` (tài khoản, phiên, tiến độ) không được đưa lên Git.
+
+## Cấu trúc thư mục
+
+```
+server.js               Máy chủ HTTP: tệp tĩnh, tài khoản, phiên, tiến độ, API quản trị
+start.bat               Chạy máy chủ trên Windows
+chia-se-internet.bat    Chạy máy chủ và mở đường hầm Cloudflare
+public/
+  index.html            Khung ứng dụng
+  login.html, login.js  Trang đăng nhập và đăng ký
+  app.js                Toàn bộ logic giao diện: chọn môn, học, ôn tập, kiểm tra, sổ tay, quản trị
+  styles.css            Giao diện
+  content/              Nội dung các môn: mỗi tệp thêm chương vào COURSE.units và câu hỏi vào BANK
+  models3d/             Mô hình 3D (three.js) của môn Khoa học Trái Đất
+  vendor/three/         three.js (giấy phép MIT)
+data/                   Tạo tự động khi chạy, không đưa lên Git
+HUONG-DAN.md            Hướng dẫn sử dụng chi tiết
+GHI-CHU-SUA-DOI.md      Lịch sử thay đổi và quy ước khi sửa
+```
+
+## Thêm một môn mới
+
+1. Tạo tệp trong `public/content/`, đẩy các chương vào `COURSE.units` với `subject: '<mã môn>'`. Mỗi chương gồm các bài (`lessons`), mỗi bài có thẻ lý thuyết (`cards`) và câu hỏi (`quiz`). Câu hỏi bổ sung cho đề kiểm tra đặt vào `BANK['<mã chương>']`. Xem các tệp có sẵn để biết định dạng.
+2. Thêm môn vào mảng `SUBJECTS` ở đầu `public/app.js`.
+3. Thêm thẻ `<script>` của tệp nội dung vào `public/index.html`, trước `app.js`.
+
+## Công nghệ
+
+HTML, CSS, JavaScript thuần (không framework) · Node.js `http` · three.js cho mô hình 3D · lưu trữ bằng tệp JSON.
+
+## Tác giả
+
+© 2026 donalingo · Phát triển bởi **Thomas Doan** cho mục đích học tập và nghiên cứu.

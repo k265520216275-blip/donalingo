@@ -74,6 +74,19 @@ Tệp này ghi lại những gì đã làm với web học và những quy ướ
   - `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_NAME`: tạo sẵn quản trị viên khi chạy trên dịch vụ host. Khi đặt biến này, quy tắc tài khoản đầu tiên bị tắt.
   - `/healthz` trả `{ok:true}` không cần đăng nhập.
 
+### Đợt 10: nhiều môn học, đổi tên thành donalingo
+- Đổi tên web thành **donalingo** (tiêu đề, logo chữ "d" nền xanh, favicon, trang đăng nhập, máy chủ, tệp .bat). Khóa lưu trong trình duyệt vẫn giữ tiền tố `tdx-` để không mất tiến độ cũ.
+- **Nhiều môn.** Mỗi chương có trường `subject` (mặc định `'tdmt'`). Danh sách môn nằm trong mảng `SUBJECTS` đầu `app.js`:
+  - `tdmt` Khoa học Trái Đất & Môi trường (c1–c6, có mô hình 3D)
+  - `ktct` Kinh tế chính trị Mác – Lênin (k1–k6, `content/ktct-*.js`)
+  - `gt1` Giải tích 1 (g1–g4, `content/gt1-*.js`)
+  - `pldc` Pháp luật đại cương (p1–p6, `content/pldc-*.js`)
+- `UNITS`, `LESSONS` chỉ chứa chương và bài của môn đang chọn (`useSubject`). `ALL_UNITS`, `ALL_LESSONS`, `QUESTIONS` chứa mọi môn. Ôn tập, kiểm tra, lịch sử điểm, sổ tay, số bài đã học tính theo môn. XP, chuỗi ngày, mục tiêu ngày tính chung. Môn đang chọn lưu ở `S.settings.subject`.
+- **Màn hình chọn môn** `#mon`: mở đầu tiên khi vào web (hash rỗng) và ngay sau khi đăng nhập. Màn hình này ẩn thanh menu, khung bên phải. Trong lúc học, thanh "môn · Đổi môn" phía trên dẫn về `#mon`. Mục Mô hình 3D chỉ hiện ở môn `tdmt`.
+- **Font toán cho Giải tích:** class `subj-gt1` trên `body`, biến CSS `--math` (Cambria Math, STIX Two Math, Latin Modern Math, serif) áp dụng cho công thức, nội dung thẻ, câu hỏi, đáp án.
+- **Dòng chủ quyền:** "© 2026 donalingo · Phát triển bởi Thomas Doan cho mục đích học tập và nghiên cứu". Ở trang đăng nhập nằm cuối trang. Trong web nằm cuối thanh menu trái; khi menu thu gọn (≤ 1100px) và ở màn hình chọn môn thì hiện ở cuối nội dung.
+- Nội dung 3 môn mới do Claude tự soạn theo khung chương trình (không có tài liệu gốc trong thư mục), cần đối chiếu giáo trình. Các điểm nên kiểm tra lại: danh sách giải pháp thích ứng CMCN 4.0 (k6l4); thứ bậc văn bản QPPL theo Luật 2025 (p2l6); hệ thống tòa án sau 1/7/2025; các tội bỏ tử hình theo BLHS sửa đổi 2025; hình thức kỷ luật công chức theo luật 2025; quy ước tên lồi/lõm (g2l7).
+
 ## Quy ước cần giữ
 
 ### Nội dung
@@ -108,6 +121,11 @@ Tệp này ghi lại những gì đã làm với web học và những quy ướ
 - Thay đổi cấu trúc `users.json` phải giữ tương thích với tài khoản cũ.
 
 - Không đưa `data/` lên Git. Không nới lỏng `isLocalDirect`: đó là chỗ chặn người lạ chiếm quyền quản trị qua Internet.
+
+### Nhiều môn
+- Thêm môn: tệp `content/<môn>-*.js` đẩy chương vào `COURSE.units` với `subject`, mã chương và mã bài không trùng môn khác; câu hỏi thêm vào `BANK[mã chương]` bằng `(window.BANK ||= {})`; thêm vào `SUBJECTS`; thêm `<script>` vào `index.html` sau `bank.js` (vì `bank.js` gán lại `window.BANK`) và trước `app.js`.
+- Hàm nào hiển thị theo môn phải dùng `UNITS`/`LESSONS`; tra cứu theo mã dùng `unitById`/`lessonById` (tìm trong mọi môn).
+- Giữ dòng chủ quyền ở trang đăng nhập và thanh menu.
 
 ### Kỹ thuật
 - Mỗi lần sửa CSS hoặc JS, tăng số `?v=` của tệp đó trong `index.html` để trình duyệt nạp bản mới.

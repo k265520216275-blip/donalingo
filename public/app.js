@@ -1,5 +1,5 @@
 'use strict';
-/* ===== Trái Đất Xanh – ứng dụng học lý thuyết (1 người dùng) ===== */
+/* ===== donalingo – ứng dụng học lý thuyết theo bài nhỏ, nhiều môn ===== */
 
 /* ---------- Tiện ích ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -16,18 +16,26 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
 const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 
 /* ---------- Dữ liệu khóa học ---------- */
-const UNITS = COURSE.units;
+/* Các môn học. Chương thuộc môn nào là do trường subject của chương (mặc định 'tdmt') */
+const SUBJECTS = [
+  { id: 'tdmt', name: 'Khoa học Trái Đất & Môi trường', icon: '🌏', models: true, hint: 'ozon, Kepler, BOD' },
+  { id: 'ktct', name: 'Kinh tế chính trị Mác – Lênin', icon: '📕', models: false, hint: 'giá trị thặng dư, độc quyền' },
+  { id: 'gt1', name: 'Giải tích 1', icon: '📐', models: false, hint: "L'Hospital, Taylor, cực trị" },
+  { id: 'pldc', name: 'Pháp luật đại cương', icon: '⚖️', models: false, hint: 'năng lực hành vi, vi phạm pháp luật' },
+];
+const ALL_UNITS = COURSE.units;
+for (const u of ALL_UNITS) u.subject ||= 'tdmt';
 /* chèn thẻ mô hình 3D vào sau thẻ đầu tiên của các bài liên quan */
 for (const m of window.MODELS3D?.list || []) for (const lid of m.lessons) {
-  const l = UNITS.flatMap((u) => u.lessons).find((x) => x.id === lid);
+  const l = ALL_UNITS.flatMap((u) => u.lessons).find((x) => x.id === lid);
   if (l && !l.cards.some((c) => c.model === m.id)) l.cards.splice(1, 0, { t: 'model', h: m.title, model: m.id });
 }
-const LESSONS = [];
+const ALL_LESSONS = [];
 const QUESTIONS = new Map();
-for (const u of UNITS) {
+for (const u of ALL_UNITS) {
   u.lessons.forEach((l, li) => {
     l.unit = u; l.index = li;
-    LESSONS.push(l);
+    ALL_LESSONS.push(l);
     l.quiz.forEach((q, i) => {
       const id = `${l.id}-q${i}`;
       QUESTIONS.set(id, { ...q, id, unit: u.id, lessonId: l.id, src: l.title });
@@ -38,15 +46,29 @@ for (const u of UNITS) {
     QUESTIONS.set(id, { t: 'mc', ...q, id, unit: u.id, src: 'Ngân hàng đề ' + u.title });
   });
 }
-const unitById = (id) => UNITS.find((u) => u.id === id);
-const lessonById = (id) => LESSONS.find((l) => l.id === id);
+const unitById = (id) => ALL_UNITS.find((u) => u.id === id);
+const lessonById = (id) => ALL_LESSONS.find((l) => l.id === id);
+/* môn đang học: UNITS, LESSONS chỉ gồm chương và bài của môn đó */
+let SUBJ = SUBJECTS[0], UNITS = [], LESSONS = [];
+function useSubject(id) {
+  SUBJ = SUBJECTS.find((s) => s.id === id) || SUBJECTS[0];
+  UNITS = ALL_UNITS.filter((u) => u.subject === SUBJ.id);
+  LESSONS = ALL_LESSONS.filter((l) => l.unit.subject === SUBJ.id);
+  document.body.classList.remove(...SUBJECTS.map((s) => 'subj-' + s.id));
+  document.body.classList.add('subj-' + SUBJ.id);
+}
+useSubject('tdmt');
+const inSubject = (qid) => unitById(QUESTIONS.get(qid)?.unit)?.subject === SUBJ.id;
+const examInSubject = (e) => (e.units || []).every((u) => (unitById(u)?.subject || 'tdmt') === SUBJ.id);
+const subjectExams = () => S.exams.filter(examInSubject);
+const doneCount = () => LESSONS.filter((l) => S.lessons[l.id]?.done).length;
 const isChoice = (q) => q.t === 'mc' || q.t === 'tf' || q.t === 'fill';
 const questionsOf = (unitIds, filter = () => true) => [...QUESTIONS.values()].filter((q) => unitIds.includes(q.unit) && filter(q));
 
 /* ---------- Trạng thái & lưu trữ ---------- */
 const DEFAULT_STATE = () => ({
   version: 1, xp: 0, streak: { count: 0, last: null }, days: {},
-  lessons: {}, qstats: {}, exams: [], settings: { sound: true, goal: 50 },
+  lessons: {}, qstats: {}, exams: [], settings: { sound: true, goal: 50, subject: 'tdmt' },
 });
 let S = DEFAULT_STATE();
 let ME = null; // tài khoản đang đăng nhập
@@ -73,6 +95,7 @@ async function loadState() {
   if (!data) { try { data = JSON.parse(localStorage.getItem(localKey())); } catch { } }
   S = Object.assign(DEFAULT_STATE(), data || {});
   S.settings = Object.assign(DEFAULT_STATE().settings, S.settings || {});
+  useSubject(S.settings.subject);
   return true;
 }
 
@@ -110,7 +133,7 @@ function record(id, ok) {
   st.last = today;
 }
 const weakDue = () => Object.entries(S.qstats)
-  .filter(([id, st]) => QUESTIONS.has(id) && st.w > 0 && st.box < 4 && st.due <= dayKey())
+  .filter(([id, st]) => QUESTIONS.has(id) && inSubject(id) && st.w > 0 && st.box < 4 && st.due <= dayKey())
   .sort((a, b) => a[1].box - b[1].box || b[1].w - a[1].w)
   .map(([id]) => id);
 
@@ -200,7 +223,9 @@ $$('[data-ic]').forEach((e) => { e.innerHTML = ic(e.dataset.ic); });
 function refreshChrome() {
   $('#statStreak').textContent = streakNow();
   $('#statXp').textContent = S.xp;
-  $('#statDone').textContent = Object.values(S.lessons).filter((l) => l.done).length;
+  $('#statDone').textContent = doneCount();
+  const mn = $('[data-nav="models"]')?.closest('li'); if (mn) mn.hidden = !SUBJ.models;
+  renderSubjectBar();
   const due = weakDue().length;
   const badge = $('#reviewBadge');
   badge.hidden = !due; badge.textContent = due;
@@ -216,8 +241,8 @@ function renderSide() {
   const max = Math.max(goal, ...days.map((d) => S.days[d] || 0));
   const wd = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
   const due = weakDue().length;
-  const lastExam = S.exams[S.exams.length - 1];
-  const total = LESSONS.length, done = Object.values(S.lessons).filter((l) => l.done).length;
+  const exams = subjectExams(), lastExam = exams[exams.length - 1];
+  const total = LESSONS.length, done = doneCount();
   $('#sidepanel').innerHTML = `
     <div class="panel-stats">
       <span class="stat stat-streak" title="Chuỗi ngày học">${ic('flame')} <b>${streakNow()}</b></span>
@@ -244,9 +269,55 @@ function renderSide() {
     </section>`;
 }
 
+/* ---------- Chọn môn ---------- */
+function renderSubjectBar() {
+  const n = $('#subjectName'); if (!n) return;
+  $('#subjectIcon').textContent = SUBJ.icon; n.textContent = SUBJ.name;
+}
+
+/* ---------- Trang CHỌN MÔN (mở đầu tiên, sau khi đăng nhập) ---------- */
+function viewSubjects(root) {
+  const who = typeof ME !== 'undefined' && ME ? ME.name : '';
+  root.innerHTML = `
+    <header class="pick-head">
+      <div class="pick-brand">${$('.brand-logo')?.outerHTML || ''}<span>donalingo</span></div>
+      <h1 tabindex="-1">${who ? `Chào ${esc(who)}, hôm nay học môn nào?` : 'Hôm nay học môn nào?'}</h1>
+      <p class="muted">Mỗi môn có lộ trình, ôn tập, kiểm tra và sổ tay riêng. XP và chuỗi ngày tính chung.</p>
+    </header>
+    <div class="pick-list">${SUBJECTS.map((s) => {
+      const units = ALL_UNITS.filter((u) => u.subject === s.id);
+      const ls = units.flatMap((u) => u.lessons);
+      const done = ls.filter((l) => S.lessons[l.id]?.done).length;
+      const qn = [...QUESTIONS.values()].filter((q) => units.some((u) => u.id === q.unit)).length;
+      return `<button type="button" class="pick-card ${s.id === S.settings.subject ? 'is-last' : ''}" data-subject="${s.id}">
+        <span class="pick-ico" aria-hidden="true">${s.icon}</span>
+        <span class="pick-body"><b class="pick-name">${esc(s.name)}</b>
+          <span class="muted small">${units.length} chương · ${ls.length} bài · ${qn} câu hỏi${s.models ? ' · mô hình 3D' : ''}</span>
+          <span class="tile-row"><progress class="bar" max="${ls.length}" value="${done}" aria-label="Tiến độ ${esc(s.name)}"></progress><small><b>${done}/${ls.length}</b></small></span>
+        </span>
+        <span class="pick-go">${done ? 'Học tiếp' : 'Bắt đầu'}</span>
+      </button>`;
+    }).join('')}</div>`;
+  $$('[data-subject]', root).forEach((b) => b.addEventListener('click', () => {
+    setSubject(b.dataset.subject);
+    S.settings.subject = b.dataset.subject; save();
+    location.hash = '#learn';
+  }));
+}
+function setSubject(id, go) {
+  if (id === SUBJ.id) return;
+  useSubject(id);
+  S.settings.subject = SUBJ.id; save();
+  if (go) { if ((location.hash.slice(1) || 'learn').split('/')[0] === 'learn') route(); else location.hash = '#learn'; toast('Đã chuyển sang môn ' + SUBJ.name); }
+}
+
 /* ---------- Điều hướng ---------- */
 function route() {
-  const [page, arg] = (location.hash.slice(1) || 'learn').split('/');
+  const [page, arg] = (location.hash.slice(1) || 'mon').split('/');
+  document.body.classList.toggle('picking', page === 'mon');
+  if (page === 'mon') { transition(() => { $('#view').innerHTML = ''; viewSubjects($('#view')); }); refreshChrome(); return; }
+  if (page === 'models' && !SUBJ.models) setSubject('tdmt');
+  if (page === 'notes' && unitById(arg) && unitById(arg).subject !== SUBJ.id) setSubject(unitById(arg).subject);
   $$('[data-nav]').forEach((a) => a.toggleAttribute('aria-current', false));
   $$(`.nav-list [data-nav="${page}"]`).forEach((a) => a.setAttribute('aria-current', 'page'));
   const views = { learn: viewLearn, review: viewReview, exam: viewExam, notes: () => viewNotes(arg), models: (r) => viewModels(r, arg), admin: (r) => (ME?.role === 'admin' ? viewAdmin(r, arg) : viewLearn(r)) };
@@ -710,7 +781,7 @@ const chosenUnits = (root, name) => {
 
 function viewReview(root) {
   const due = weakDue();
-  const allWrong = Object.entries(S.qstats).filter(([id, st]) => st.w > 0 && QUESTIONS.has(id));
+  const allWrong = Object.entries(S.qstats).filter(([id, st]) => st.w > 0 && QUESTIONS.has(id) && inSubject(id));
   const top = [...allWrong].sort((a, b) => b[1].w - a[1].w).slice(0, 5);
   root.innerHTML = `
     <div class="page-head"><div><h1 tabindex="-1">Ôn tập</h1><p class="muted" style="margin:0">Ôn lại đúng lúc sắp quên để nhớ lâu hơn</p></div></div>
@@ -758,9 +829,10 @@ function viewReview(root) {
 function viewExam(root) {
   const counts = Object.fromEntries(UNITS.map((u) => [u.id, questionsOf([u.id], isChoice).length]));
   const total = Object.values(counts).reduce((a, b) => a + b, 0);
-  const hist = [...S.exams].reverse().slice(0, 15);
-  const avg = S.exams.length ? (S.exams.reduce((a, e) => a + e.score, 0) / S.exams.length).toFixed(1) : '–';
-  const best = S.exams.length ? Math.max(...S.exams.map((e) => e.score)) : '–';
+  const exams = subjectExams();
+  const hist = [...exams].reverse().slice(0, 15);
+  const avg = exams.length ? (exams.reduce((a, e) => a + e.score, 0) / exams.length).toFixed(1) : '–';
+  const best = exams.length ? Math.max(...exams.map((e) => e.score)) : '–';
   root.innerHTML = `
     <div class="page-head"><div><h1 tabindex="-1">Kiểm tra</h1><p class="muted" style="margin:0">Ngân hàng ${total} câu trắc nghiệm, chấm điểm thang 10</p></div></div>
 
@@ -791,7 +863,7 @@ function viewExam(root) {
 
     <section class="tile">
       <h2>Lịch sử làm bài</h2>
-      <p class="muted small">Số lần: <b>${S.exams.length}</b> · Điểm TB: <b>${fmtScore(avg)}</b> · Cao nhất: <b>${fmtScore(best)}</b></p>
+      <p class="muted small">Số lần: <b>${exams.length}</b> · Điểm TB: <b>${fmtScore(avg)}</b> · Cao nhất: <b>${fmtScore(best)}</b></p>
       ${hist.length ? `<div class="table-wrap"><table class="hist"><thead><tr><th>Thời gian</th><th>Đề</th><th>Điểm</th><th>Đúng</th></tr></thead><tbody>
         ${hist.map((e) => { const d = new Date(e.at); const c = e.score >= 8 ? 'var(--green)' : e.score >= 5 ? 'var(--orange)' : 'var(--red)'; return `<tr><td>${pad(d.getDate())}/${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}</td><td>${esc(e.label)}</td><td><span class="score-pill" style="--c:${c}">${fmtScore(e.score)}</span></td><td>${e.correct}/${e.n}</td></tr>`; }).join('')}
       </tbody></table></div>` : '<p class="muted">Chưa có bài kiểm tra nào.</p>'}
@@ -818,7 +890,7 @@ function viewModels(root, arg) {
   root.innerHTML = `
     <div class="page-head"><div><h1 tabindex="-1">Mô hình 3D</h1><p class="muted" style="margin:0">${list.length} mô hình theo 6 chương. Kéo để xoay, bấm số để xem chi tiết</p></div></div>
     ${(() => {
-      const groups = UNITS.map((u, i) => ({ u, i, ms: list.filter((x) => lessonById(x.lessons[0])?.unit === u) })).filter((g) => g.ms.length);
+      const groups = ALL_UNITS.filter((u) => u.subject === 'tdmt').map((u, i) => ({ u, i, ms: list.filter((x) => lessonById(x.lessons[0])?.unit === u) })).filter((g) => g.ms.length);
       const cur = groups.find((g) => g.ms.includes(m)) || groups[0];
       return `<nav class="model-nav" aria-label="Chọn mô hình">
         <div class="model-tabs" role="list">${groups.map((g) => `<a role="listitem" class="model-tab" href="#models/${g.ms[0].id}" ${g === cur ? 'aria-current="true"' : ''} title="${esc(g.u.title)}">Chương ${['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][g.i]}<span class="model-count">${g.ms.length}</span></a>`).join('')}</div>
@@ -836,12 +908,12 @@ function viewModels(root, arg) {
 /* ---------- Trang SỔ TAY ---------- */
 function viewNotes(arg) {
   const root = $('#view');
-  const u = unitById(arg) || UNITS[0];
+  const u = UNITS.find((x) => x.id === arg) || UNITS[0];
   root.innerHTML = `
     <div class="page-head"><div><h1 tabindex="-1">Sổ tay</h1><p class="muted" style="margin:0">Toàn bộ lý thuyết đã chia nhỏ, đọc lại bất cứ lúc nào</p></div></div>
     <div class="chips" role="group" aria-label="Chọn chương">${UNITS.map((x) => `<a class="chip" href="#notes/${x.id}"><span style="${x === u ? 'border-color:var(--blue);color:var(--blue);background:var(--blue-bg)' : ''}" ${x === u ? 'aria-current="page"' : ''}>${esc(x.title)}</span></a>`).join('')}</div>
     <div class="chips">
-      <input class="search" type="search" id="noteSearch" placeholder="Tìm, ví dụ: ozon, Kepler, BOD" aria-label="Tìm kiếm trong sổ tay">
+      <input class="search" type="search" id="noteSearch" placeholder="Tìm, ví dụ: ${esc(SUBJ.hint)}" aria-label="Tìm kiếm trong sổ tay">
       <label class="chip"><input type="checkbox" id="tipsOnly"><span>Chỉ hiện mẹo nhớ</span></label>
     </div>
     <h2 style="margin-top:18px">${esc(u.title)}: ${esc(u.name)}</h2>
@@ -963,7 +1035,7 @@ async function viewAdmin(root, arg) {
       return `<li class="member" data-id="${u.id}">
         <div class="member-main">
           <div class="member-name"><b>${esc(u.name)}</b> <span class="muted">@${esc(u.username)}</span>${u.role === 'admin' ? ' <span class="member-tag">Quản trị viên</span>' : ''}${self ? ' <span class="member-tag">Bạn</span>' : ''}</div>
-          <div class="member-meta muted small"><span class="member-status" data-s="${u.status}">${STATUS[u.status]}</span> · Đăng ký ${fmtDate(u.createdAt)} · Đăng nhập gần nhất ${fmtDate(u.lastLogin)}${u.status !== 'pending' ? ` · ${u.xp} XP · ${u.lessonsDone}/${LESSONS.length} bài` : ''}</div>
+          <div class="member-meta muted small"><span class="member-status" data-s="${u.status}">${STATUS[u.status]}</span> · Đăng ký ${fmtDate(u.createdAt)} · Đăng nhập gần nhất ${fmtDate(u.lastLogin)}${u.status !== 'pending' ? ` · ${u.xp} XP · ${u.lessonsDone}/${ALL_LESSONS.length} bài` : ''}</div>
         </div>
         <div class="member-acts">${acts.map(([a, t, c]) => `<button type="button" class="btn ${c}" data-act="${a}">${t}</button>`).join('')}</div>
       </li>`;

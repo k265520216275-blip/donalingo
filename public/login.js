@@ -33,7 +33,7 @@ forms[0].addEventListener('submit', (e) => {
   if (!d.username || !d.password) return msg(f, 'Hãy nhập tên đăng nhập và mật khẩu');
   busy(f, async () => {
     const r = await post('/api/login', d);
-    if (r.ok) location.replace('/'); else msg(f, r.error || 'Đăng nhập không thành công');
+    if (r.ok) location.replace('/#mon'); else msg(f, r.error || 'Đăng nhập không thành công');
   });
 });
 

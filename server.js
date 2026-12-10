@@ -1,4 +1,4 @@
-// Máy chủ "Trái Đất Xanh" – bản có tài khoản, chạy trong mạng nội bộ, không cần cài thêm thư viện.
+// Máy chủ "donalingo" – bản có tài khoản, chạy trong mạng nội bộ, không cần cài thêm thư viện.
 // Chạy:  node server.js   (hoặc nhấp đúp start.bat). Mặc định cổng 8081 để chạy song song với bản không tài khoản.
 const http = require('http');
 const fs = require('fs');
@@ -252,7 +252,7 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log('\nTrái Đất Xanh (bản có tài khoản) đang chạy\n');
+  console.log('\ndonalingo (bản có tài khoản) đang chạy\n');
   console.log(`   Trên máy này:      http://localhost:${PORT}`);
   for (const list of Object.values(os.networkInterfaces())) {
     for (const ni of list || []) if (ni.family === 'IPv4' && !ni.internal) console.log(`   Trong mạng nội bộ: http://${ni.address}:${PORT}`);
