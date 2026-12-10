@@ -555,3 +555,6 @@ dialog:modal { overscroll-behavior: contain; }
 .auth-credit { text-align: center; padding: 0 16px 20px; margin-top: auto; }
 @media (max-width: 1100px) { .credit-side { display: none; } .credit-main { display: block; } }
 .picking .credit-main { display: block; }
+
+.pick-note, .auth-note { display: inline-block; font-size: .82rem; color: var(--muted); border: 2px dashed var(--line); border-radius: 12px; padding: 6px 12px; margin: 4px 0 0; }
+.auth-note { display: block; max-width: 420px; margin: 16px auto 0; text-align: center; }

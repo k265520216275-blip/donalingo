@@ -283,6 +283,7 @@ function viewSubjects(root) {
       <div class="pick-brand">${$('.brand-logo')?.outerHTML || ''}<span>donalingo</span></div>
       <h1 tabindex="-1">${who ? `Chào ${esc(who)}, hôm nay học môn nào?` : 'Hôm nay học môn nào?'}</h1>
       <p class="muted">Mỗi môn có lộ trình, ôn tập, kiểm tra và sổ tay riêng. XP và chuỗi ngày tính chung.</p>
+      <p class="pick-note">Sản phẩm thử nghiệm thiết kế và nghiên cứu, lấy cảm hứng từ Duolingo, phục vụ tiến trình học tập cá nhân. Không liên kết với Duolingo.</p>
     </header>
     <div class="pick-list">${SUBJECTS.map((s) => {
       const units = ALL_UNITS.filter((u) => u.subject === s.id);

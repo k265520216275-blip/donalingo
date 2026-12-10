@@ -1,8 +1,8 @@
 {
-  "name": "trai-dat-xanh-tai-khoan",
+  "name": "donalingo",
   "version": "1.0.0",
   "private": true,
-  "description": "Web học Khoa học Trái Đất & Môi trường, bản có tài khoản và quản trị thành viên",
+  "description": "donalingo – sản phẩm thử nghiệm thiết kế và nghiên cứu: web học lý thuyết theo bài nhỏ dựa trên Duolingo, có tài khoản và quản trị thành viên",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

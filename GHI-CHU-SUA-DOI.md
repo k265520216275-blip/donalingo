@@ -66,7 +66,7 @@ Tệp này ghi lại những gì đã làm với web học và những quy ướ
 - Đã kiểm thử tự động 35 bước: đăng ký, duyệt, khóa, mở khóa, đặt lại và đổi mật khẩu, chặn đoán mật khẩu, phân quyền, tiến độ tách riêng, xóa. Đã thử thêm giao diện trên trình duyệt.
 
 ### Đợt 9: chia sẻ qua Internet
-- Mã nguồn lên GitHub, repo riêng tư `k265520216275-blip/trai-dat-xanh`. `.gitignore` loại `data/`.
+- Mã nguồn lên GitHub, repo riêng tư `k265520216275-blip/donalingo`. `.gitignore` loại `data/`.
 - Thêm `package.json` (`npm start`), `README.md`, `chia-se-internet.bat` (máy chủ + `cloudflared tunnel --url http://localhost:8081`).
 - `server.js`:
   - Tài khoản đầu tiên chỉ thành quản trị viên khi đăng ký trực tiếp từ `localhost`, không qua proxy (hàm `isLocalDirect`).

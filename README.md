@@ -1,5 +1,7 @@
 # donalingo
 
+> **Lưu ý:** donalingo chỉ là **sản phẩm thử nghiệm thiết kế và nghiên cứu**, lấy cảm hứng từ cách học của Duolingo và được điều chỉnh cho phù hợp với **tiến trình học tập cá nhân**. Đây không phải sản phẩm thương mại, không liên kết hay được Duolingo bảo trợ. Nội dung bài học là bản tóm tắt tự soạn, chỉ dùng để tự ôn tập.
+
 Web học lý thuyết đại học theo kiểu Duolingo: mỗi chương chia thành nhiều bài nhỏ, học vài thẻ lý thuyết rồi luyện ngay bằng câu hỏi tương tác. Có ôn tập lặp lại ngắt quãng, đề kiểm tra chấm điểm, sổ tay tra cứu, mô hình 3D, cùng hệ thống tài khoản có quản trị viên duyệt thành viên.
 
 Chạy bằng Node.js, **không cần cài thư viện nào**. Dữ liệu lưu thành tệp JSON ngay trong thư mục dự án.
@@ -44,8 +46,8 @@ Nội dung được tự soạn thành bản tóm tắt theo khung chương trì
 Cần **Node.js 20** trở lên.
 
 ```bash
-git clone https://github.com/k265520216275-blip/trai-dat-xanh.git
-cd trai-dat-xanh
+git clone https://github.com/k265520216275-blip/donalingo.git
+cd donalingo
 npm start
 ```
 
@@ -108,3 +110,5 @@ HTML, CSS, JavaScript thuần (không framework) · Node.js `http` · three.js c
 ## Tác giả
 
 © 2026 donalingo · Phát triển bởi **Thomas Doan** cho mục đích học tập và nghiên cứu.
+
+Đây là sản phẩm thử nghiệm thiết kế và nghiên cứu dựa trên Duolingo, phù hợp với tiến trình học tập cá nhân. "Duolingo" là nhãn hiệu của Duolingo, Inc.; dự án này không liên kết với Duolingo.
