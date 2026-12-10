@@ -558,3 +558,16 @@ dialog:modal { overscroll-behavior: contain; }
 
 .pick-note, .auth-note { display: inline-block; font-size: .82rem; color: var(--muted); border: 2px dashed var(--line); border-radius: 12px; padding: 6px 12px; margin: 4px 0 0; }
 .auth-note { display: block; max-width: 420px; margin: 16px auto 0; text-align: center; }
+
+/* ===== Thẻ lý thuyết HTML + công thức KaTeX (Đại số tuyến tính) ===== */
+.rich { font-size: 1.05rem; }
+.rich p { margin: 0 0 10px; }
+.rich ul, .rich ol { margin: 0 0 10px; padding-left: 1.3em; }
+.rich li { margin-bottom: 4px; }
+.rich .warn { border-left: 4px solid var(--orange); background: color-mix(in srgb, var(--orange) 12%, transparent); padding: 8px 12px; border-radius: 0 10px 10px 0; }
+.rich table { border-collapse: collapse; margin: 8px 0 12px; width: 100%; }
+.rich th, .rich td { border: 2px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+.rich { overflow-x: auto; }
+.katex { font-size: 1.08em; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; margin: 8px 0; }
+.choice .katex, .token .katex { font-size: 1em; }

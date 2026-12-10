@@ -2,7 +2,7 @@
 
 > Sản phẩm thử nghiệm thiết kế và nghiên cứu, lấy cảm hứng từ Duolingo, phục vụ tiến trình học tập cá nhân. Không liên kết với Duolingo.
 
-Bản này giống hệt web học trong thư mục `web` (4 môn học, bài học, ôn tập, kiểm tra, sổ tay, 39 mô hình 3D) nhưng có thêm **đăng nhập**, **đăng ký** và **trang quản trị** để duyệt thành viên. Mỗi tài khoản có tiến độ học riêng.
+Bản này giống hệt web học trong thư mục `web` (5 môn học, bài học, ôn tập, kiểm tra, sổ tay, 39 mô hình 3D) nhưng có thêm **đăng nhập**, **đăng ký** và **trang quản trị** để duyệt thành viên. Mỗi tài khoản có tiến độ học riêng.
 
 ## Các môn học
 
@@ -14,6 +14,7 @@ Khi mở web (hoặc ngay sau khi đăng nhập), màn hình đầu tiên là **
 | Kinh tế chính trị Mác – Lênin | Tự soạn theo khung giáo trình của Bộ GD&ĐT dành cho bậc đại học hệ không chuyên lý luận chính trị (NXB Chính trị quốc gia Sự thật, 2021) | 6 |
 | Giải tích 1 | Tự soạn theo đề cương học phần Giải tích I (MI1111) của Đại học Bách khoa Hà Nội. Ký hiệu toán hiển thị bằng font toán (Cambria Math có sẵn trên Windows) | 4 |
 | Pháp luật đại cương | Tự soạn theo khung giáo trình Pháp luật đại cương cho sinh viên không chuyên luật, cập nhật luật hiện hành | 6 |
+| Đại số tuyến tính | Theo mục lục "Bài giảng đại số tuyến tính" (3 chương). Lý thuyết theo 26 dạng và 131 câu hỏi lấy từ bộ ôn tập OnTap_DSTT tự soạn trước đó. Công thức hiển thị bằng KaTeX | 3 |
 
 Nội dung ba môn Kinh tế chính trị, Giải tích 1 và Pháp luật đại cương được viết lại bằng lời tóm tắt, không chép nguyên văn giáo trình. Nên đối chiếu với giáo trình và bài giảng trên lớp trước khi thi.
 

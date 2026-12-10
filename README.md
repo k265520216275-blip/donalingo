@@ -14,6 +14,7 @@ Chạy bằng Node.js, **không cần cài thư viện nào**. Dữ liệu lưu 
 | 📕 Kinh tế chính trị Mác – Lênin | Giáo trình Bộ GD&ĐT cho bậc đại học hệ không chuyên lý luận chính trị (NXB Chính trị quốc gia Sự thật, 2021) | 6 | 36 | 301 |
 | 📐 Giải tích 1 | Đề cương học phần Giải tích I (MI1111) của Đại học Bách khoa Hà Nội | 4 | 25 | 210 |
 | ⚖️ Pháp luật đại cương | Khung giáo trình Pháp luật đại cương cho sinh viên không chuyên luật, cập nhật luật hiện hành (Hiến pháp sửa đổi 2025, BLDS 2015, BLHS 2015 sửa đổi, Bộ luật Lao động 2019…) | 6 | 36 | 300 |
+| 🧮 Đại số tuyến tính | Mục lục "Bài giảng đại số tuyến tính" (3 chương). Lý thuyết và câu hỏi lấy từ bộ ôn tập tác giả tự soạn, công thức hiển thị bằng KaTeX | 3 | 26 | 131 |
 
 Nội dung được tự soạn thành bản tóm tắt theo khung chương trình của từng môn, không chép nguyên văn giáo trình. Hãy đối chiếu với giáo trình và bài giảng trên lớp trước khi thi.
 
@@ -24,7 +25,7 @@ Nội dung được tự soạn thành bản tóm tắt theo khung chương trì
 - Thẻ lý thuyết nhiều dạng: khái niệm, sơ đồ các bước, bảng so sánh, ghi nhớ nhanh, công thức, mẹo nhớ.
 - Câu hỏi tương tác: trắc nghiệm, đúng/sai, điền từ, sắp xếp thứ tự, ghép cặp. Trả lời xong có giải thích ngay.
 - Môn Khoa học Trái Đất có 39 mô hình 3D tương tác (three.js): xoay, phóng to, bấm vào từng phần để xem chú thích.
-- Môn Giải tích 1 hiển thị ký hiệu toán bằng font toán học.
+- Môn Giải tích 1 hiển thị ký hiệu toán bằng font toán học. Môn Đại số tuyến tính viết công thức bằng LaTeX, hiển thị bằng KaTeX (đóng gói sẵn, chạy được không cần Internet).
 
 **Ôn tập và kiểm tra**
 - Câu làm sai được đưa vào lịch ôn theo phương pháp lặp lại ngắt quãng (1 → 3 → 7 → 14 → 30 ngày).
@@ -92,6 +93,7 @@ public/
   content/              Nội dung các môn: mỗi tệp thêm chương vào COURSE.units và câu hỏi vào BANK
   models3d/             Mô hình 3D (three.js) của môn Khoa học Trái Đất
   vendor/three/         three.js (giấy phép MIT)
+  vendor/katex/         KaTeX 0.16 (giấy phép MIT) hiển thị công thức LaTeX
 data/                   Tạo tự động khi chạy, không đưa lên Git
 HUONG-DAN.md            Hướng dẫn sử dụng chi tiết
 GHI-CHU-SUA-DOI.md      Lịch sử thay đổi và quy ước khi sửa
@@ -105,7 +107,7 @@ GHI-CHU-SUA-DOI.md      Lịch sử thay đổi và quy ước khi sửa
 
 ## Công nghệ
 
-HTML, CSS, JavaScript thuần (không framework) · Node.js `http` · three.js cho mô hình 3D · lưu trữ bằng tệp JSON.
+HTML, CSS, JavaScript thuần (không framework) · Node.js `http` · three.js cho mô hình 3D · KaTeX cho công thức · lưu trữ bằng tệp JSON.
 
 ## Tác giả
 

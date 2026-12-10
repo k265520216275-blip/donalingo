@@ -22,6 +22,7 @@ const SUBJECTS = [
   { id: 'ktct', name: 'Kinh tế chính trị Mác – Lênin', icon: '📕', models: false, hint: 'giá trị thặng dư, độc quyền' },
   { id: 'gt1', name: 'Giải tích 1', icon: '📐', models: false, hint: "L'Hospital, Taylor, cực trị" },
   { id: 'pldc', name: 'Pháp luật đại cương', icon: '⚖️', models: false, hint: 'năng lực hành vi, vi phạm pháp luật' },
+  { id: 'dstt', name: 'Đại số tuyến tính', icon: '🧮', models: false, hint: 'định thức, hạng, chéo hoá', tex: true },
 ];
 const ALL_UNITS = COURSE.units;
 for (const u of ALL_UNITS) u.subject ||= 'tdmt';
@@ -269,6 +270,30 @@ function renderSide() {
     </section>`;
 }
 
+/* ---------- Công thức LaTeX (KaTeX) cho môn có tex: true ---------- */
+const TEX_OPTS = { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false, ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option', 'input'] };
+let texBusy = false;
+function typeset(root) {
+  if (!SUBJ.tex || !window.renderMathInElement || texBusy || !root.textContent.includes('$')) return;
+  texBusy = true;
+  try { renderMathInElement(root, TEX_OPTS); } catch (e) { console.warn(e); }
+  texBusy = false;
+}
+/* nội dung được vẽ lại liên tục (bài học, kiểm tra, sổ tay): tự dựng công thức sau mỗi lần thay đổi */
+for (const id of ['view', 'stage']) {
+  const root = document.getElementById(id);
+  if (!root) continue;
+  let queued = false;
+  new MutationObserver(() => {
+    if (texBusy || queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; typeset(root); });
+  }).observe(root, { childList: true, subtree: true, characterData: true });
+}
+
+/* KaTeX tải sau app.js (defer): dựng lại công thức khi thư viện sẵn sàng */
+window.addEventListener('DOMContentLoaded', () => { typeset(document.getElementById('view')); typeset(document.getElementById('stage')); });
+
 /* ---------- Chọn môn ---------- */
 function renderSubjectBar() {
   const n = $('#subjectName'); if (!n) return;
@@ -360,7 +385,7 @@ function viewLearn(root) {
 }
 
 /* ---------- Thẻ lý thuyết ---------- */
-const KICKER = { text: 'Khái niệm', flow: 'Sơ đồ', table: 'Bảng so sánh', grid: 'Ghi nhớ nhanh', tip: 'Mẹo nhớ', formula: 'Công thức', stack: 'Mô hình', model: 'Mô hình 3D' };
+const KICKER = { html: 'Lý thuyết', text: 'Khái niệm', flow: 'Sơ đồ', table: 'Bảng so sánh', grid: 'Ghi nhớ nhanh', tip: 'Mẹo nhớ', formula: 'Công thức', stack: 'Mô hình', model: 'Mô hình 3D' };
 function renderCard(c) {
   const h = () => c.h ? `<h2 class="card-h">${esc(c.h)}</h2>` : '';
   const kick = `<div class="kicker">${KICKER[c.t] || ''}</div>`;
@@ -372,6 +397,7 @@ function renderCard(c) {
     case 'tip': return `${kick}<div class="tipbox"><div class="mascot" aria-hidden="true">🐢</div><div class="bubble">${c.body}</div></div>`;
     case 'formula': return `${kick}${h()}<div class="formula">${esc(c.eq)}</div>${c.note ? `<p>${esc(c.note)}</p>` : ''}`;
     case 'model': return `${kick}${h()}<div class="model3d" data-model="${esc(c.model)}"></div>`;
+    case 'html': return `${kick}${h()}<div class="rich">${c.html}</div>`;
     case 'stack': return `${kick}${h()}<div class="stack">${c.items.map(([n, a, d, col]) => `<div class="layer" style="--lc:${col}"><b>${esc(n)}</b><span class="alt">${esc(a)}</span><p>${esc(d)}</p></div>`).join('')}<div class="ground">Mặt đất</div></div>`;
   }
   return '';
