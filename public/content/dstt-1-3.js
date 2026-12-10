@@ -102,7 +102,7 @@ COURSE.units.push({
   },
   {
    "id": "d1l2",
-   "icon": "✖️",
+   "icon": "🔢",
    "title": "Các phép toán ma trận",
    "cards": [
     {
@@ -200,7 +200,7 @@ COURSE.units.push({
   },
   {
    "id": "d1l3",
-   "icon": "🔲",
+   "icon": "🧊",
    "title": "Định thức",
    "cards": [
     {
@@ -1032,7 +1032,7 @@ COURSE.units.push({
   },
   {
    "id": "d2l7",
-   "icon": "➡️",
+   "icon": "🧭",
    "title": "Ánh xạ tuyến tính",
    "cards": [
     {
@@ -1548,7 +1548,7 @@ COURSE.units.push({
   },
   {
    "id": "d3l3",
-   "icon": "↘️",
+   "icon": "🪜",
    "title": "Chéo hoá ma trận",
    "cards": [
     {
@@ -1622,7 +1622,7 @@ COURSE.units.push({
   },
   {
    "id": "d3l4",
-   "icon": "⟂",
+   "icon": "📏",
    "title": "Chéo hoá trực giao",
    "cards": [
     {
@@ -1844,7 +1844,7 @@ COURSE.units.push({
   },
   {
    "id": "d3l7",
-   "icon": "±",
+   "icon": "🚦",
    "title": "Xác định dấu – Sylvester",
    "cards": [
     {

@@ -18,11 +18,11 @@ const el = (html) => { const t = document.createElement('template'); t.innerHTML
 /* ---------- Dữ liệu khóa học ---------- */
 /* Các môn học. Chương thuộc môn nào là do trường subject của chương (mặc định 'tdmt') */
 const SUBJECTS = [
-  { id: 'tdmt', name: 'Khoa học Trái Đất & Môi trường', icon: '🌏', models: true, hint: 'ozon, Kepler, BOD' },
-  { id: 'ktct', name: 'Kinh tế chính trị Mác – Lênin', icon: '📕', models: false, hint: 'giá trị thặng dư, độc quyền' },
-  { id: 'gt1', name: 'Giải tích 1', icon: '📐', models: false, hint: "L'Hospital, Taylor, cực trị" },
-  { id: 'pldc', name: 'Pháp luật đại cương', icon: '⚖️', models: false, hint: 'năng lực hành vi, vi phạm pháp luật' },
-  { id: 'dstt', name: 'Đại số tuyến tính', icon: '🧮', models: false, hint: 'định thức, hạng, chéo hoá', tex: true },
+  { id: 'tdmt', name: 'Khoa học Trái Đất & Môi trường', icon: 'earth', models: true, hint: 'ozon, Kepler, BOD' },
+  { id: 'ktct', name: 'Kinh tế chính trị Mác – Lênin', icon: 'coins', models: false, hint: 'giá trị thặng dư, độc quyền' },
+  { id: 'gt1', name: 'Giải tích 1', icon: 'spline', models: false, hint: "L'Hospital, Taylor, cực trị" },
+  { id: 'pldc', name: 'Pháp luật đại cương', icon: 'scale', models: false, hint: 'năng lực hành vi, vi phạm pháp luật' },
+  { id: 'dstt', name: 'Đại số tuyến tính', icon: 'grid', models: false, hint: 'định thức, hạng, chéo hoá', tex: true },
 ];
 const ALL_UNITS = COURSE.units;
 for (const u of ALL_UNITS) u.subject ||= 'tdmt';
@@ -216,6 +216,12 @@ Object.assign(ICONS, {
   logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
   key: '<path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/>',
   search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  earth: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+  coins: '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
+  spline: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7"/>',
+  scale: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+  grid: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/>',
+  chevron: '<path d="m9 18 6-6-6-6"/>',
 });
 const ic = (n, cls = 'ico') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 $$('[data-ic]').forEach((e) => { e.innerHTML = ic(e.dataset.ic); });
@@ -297,16 +303,16 @@ window.addEventListener('DOMContentLoaded', () => { typeset(document.getElementB
 /* ---------- Chọn môn ---------- */
 function renderSubjectBar() {
   const n = $('#subjectName'); if (!n) return;
-  $('#subjectIcon').textContent = SUBJ.icon; n.textContent = SUBJ.name;
+  $('#subjectIcon').innerHTML = ic(SUBJ.icon); n.textContent = SUBJ.name;
 }
 
 /* ---------- Trang CHỌN MÔN (mở đầu tiên, sau khi đăng nhập) ---------- */
 function viewSubjects(root) {
-  const who = typeof ME !== 'undefined' && ME ? ME.name : '';
+
   root.innerHTML = `
     <header class="pick-head">
       <div class="pick-brand">${$('.brand-logo')?.outerHTML || ''}<span>donalingo</span></div>
-      <h1 tabindex="-1">${who ? `Chào ${esc(who)}, hôm nay học môn nào?` : 'Hôm nay học môn nào?'}</h1>
+      <h1 tabindex="-1">Chọn môn học</h1>
       <p class="muted">Mỗi môn có lộ trình, ôn tập, kiểm tra và sổ tay riêng. XP và chuỗi ngày tính chung.</p>
       <p class="pick-note">Sản phẩm thử nghiệm thiết kế và nghiên cứu, lấy cảm hứng từ Duolingo, phục vụ tiến trình học tập cá nhân. Không liên kết với Duolingo.</p>
     </header>
@@ -316,12 +322,12 @@ function viewSubjects(root) {
       const done = ls.filter((l) => S.lessons[l.id]?.done).length;
       const qn = [...QUESTIONS.values()].filter((q) => units.some((u) => u.id === q.unit)).length;
       return `<button type="button" class="pick-card ${s.id === S.settings.subject ? 'is-last' : ''}" data-subject="${s.id}">
-        <span class="pick-ico" aria-hidden="true">${s.icon}</span>
+        <span class="pick-ico" aria-hidden="true">${ic(s.icon)}</span>
         <span class="pick-body"><b class="pick-name">${esc(s.name)}</b>
           <span class="muted small">${units.length} chương · ${ls.length} bài · ${qn} câu hỏi${s.models ? ' · mô hình 3D' : ''}</span>
           <span class="tile-row"><progress class="bar" max="${ls.length}" value="${done}" aria-label="Tiến độ ${esc(s.name)}"></progress><small><b>${done}/${ls.length}</b></small></span>
         </span>
-        <span class="pick-go">${done ? 'Học tiếp' : 'Bắt đầu'}</span>
+        ${s.id === S.settings.subject ? `<span class="pick-go">${done ? 'Học tiếp' : 'Bắt đầu'}</span>` : `<span class="pick-more">${ic('chevron')}</span>`}
       </button>`;
     }).join('')}</div>`;
   $$('[data-subject]', root).forEach((b) => b.addEventListener('click', () => {

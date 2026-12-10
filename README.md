@@ -14,7 +14,7 @@ Chạy bằng Node.js, **không cần cài thư viện nào**. Dữ liệu lưu 
 | 📕 Kinh tế chính trị Mác – Lênin | Giáo trình Bộ GD&ĐT cho bậc đại học hệ không chuyên lý luận chính trị (NXB Chính trị quốc gia Sự thật, 2021) | 6 | 36 | 301 |
 | 📐 Giải tích 1 | Đề cương học phần Giải tích I (MI1111) của Đại học Bách khoa Hà Nội | 4 | 25 | 210 |
 | ⚖️ Pháp luật đại cương | Khung giáo trình Pháp luật đại cương cho sinh viên không chuyên luật, cập nhật luật hiện hành (Hiến pháp sửa đổi 2025, BLDS 2015, BLHS 2015 sửa đổi, Bộ luật Lao động 2019…) | 6 | 36 | 300 |
-| 🧮 Đại số tuyến tính | Mục lục "Bài giảng đại số tuyến tính" (3 chương). Lý thuyết và câu hỏi lấy từ bộ ôn tập tác giả tự soạn, công thức hiển thị bằng KaTeX | 3 | 26 | 131 |
+| 🧮 Đại số tuyến tính | Mục lục "Bài giảng đại số tuyến tính" (3 chương). Lý thuyết và câu hỏi lấy từ bộ ôn tập tác giả tự soạn, bổ sung bài Hệ Cramer và hệ thuần nhất, công thức hiển thị bằng KaTeX | 3 | 27 | 196 |
 
 Nội dung được tự soạn thành bản tóm tắt theo khung chương trình của từng môn, không chép nguyên văn giáo trình. Hãy đối chiếu với giáo trình và bài giảng trên lớp trước khi thi.
 
@@ -108,6 +108,23 @@ GHI-CHU-SUA-DOI.md      Lịch sử thay đổi và quy ước khi sửa
 ## Công nghệ
 
 HTML, CSS, JavaScript thuần (không framework) · Node.js `http` · three.js cho mô hình 3D · KaTeX cho công thức · lưu trữ bằng tệp JSON.
+
+## Nhật ký cập nhật
+
+**Đại số tuyến tính**
+- Thêm môn, xếp theo mục lục "Bài giảng đại số tuyến tính": 3 chương, lý thuyết theo dạng, công thức LaTeX hiển thị bằng KaTeX đóng gói sẵn.
+- Thêm bài riêng **Hệ Cramer và hệ thuần nhất** (mục 1.6) với 3 thẻ lý thuyết và 7 câu hỏi.
+- Bổ sung 65 câu hỏi để mọi bài có ít nhất 7 câu (tổng 196 câu). Mọi phép tính đã được kiểm tra lại bằng máy.
+
+**Giao diện**
+- Màn hình chọn môn: tiêu đề "Chọn môn học" thay cho lời chào; biểu tượng nét thay emoji cho từng môn; chỉ môn đang học có nút "Học tiếp", các môn khác là thẻ bấm được; ghi chú sản phẩm thử nghiệm thành dòng chữ nhạt.
+- Biểu tượng các bài Đại số tuyến tính đồng bộ với các môn khác.
+
+**Trước đó**
+- Đổi tên thành donalingo, thêm 4 môn (Kinh tế chính trị, Giải tích 1, Pháp luật đại cương, Đại số tuyến tính), màn hình chọn môn sau khi đăng nhập, font toán cho Giải tích, dòng chủ quyền, ghi chú sản phẩm thử nghiệm.
+- `chia-se-internet.bat` tự thử lại khi Cloudflare báo lỗi 429 và không mở máy chủ trùng.
+
+Chi tiết từng đợt sửa và quy ước khi sửa tiếp: xem `GHI-CHU-SUA-DOI.md`.
 
 ## Tác giả
 

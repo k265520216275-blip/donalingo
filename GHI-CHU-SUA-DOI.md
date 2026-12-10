@@ -95,6 +95,12 @@ Tệp này ghi lại những gì đã làm với web học và những quy ướ
 - Nội dung lấy từ bộ ôn tập OnTap_DSTT (Google Apps Script, 26 dạng lý thuyết, 131 câu) bằng bộ chuyển đổi một lần: lý thuyết mỗi dạng thành 1 bài, câu hỏi của dạng đó thành phần luyện tập. Thẻ lý thuyết dùng loại mới `{ t: 'html', html }` (HTML tin cậy, đã lọc chỉ giữ thẻ định dạng; dấu < trong công thức đã đổi thành &lt;). Câu hỏi bỏ thẻ <b>/<br>, giữ LaTeX.
 - **KaTeX 0.16.11** đóng gói ở `public/vendor/katex` (chỉ font woff2). Môn có `tex: true` trong `SUBJECTS` tự dựng công thức `$...$` và `$$...$$` trong `#view` và `#stage` nhờ MutationObserver (hàm `typeset`). Máy chủ thêm kiểu `.woff2`.
 
+### Đợt 12: bổ sung Đại số tuyến tính, chỉnh nhẹ màn hình chọn môn
+- Bài mới `d1l8` "Hệ Cramer và hệ thuần nhất" trong `content/dstt-cramer.js` (chèn sau `d1l6`).
+- Câu hỏi bổ sung: `content/dstt-them-a.js` (chương 1, 3) và `content/dstt-them-b.js` (chương 2) đẩy thêm vào `quiz` của từng bài để bài nào cũng có ít nhất 7 câu. Tổng 196 câu.
+- `dstt-1-3.js` không còn sinh lại bằng bộ chuyển đổi: biểu tượng một số bài đã sửa tay (d1l2, d1l3, d2l7, d3l3, d3l4, d3l7).
+- Unslop chỉnh nhẹ: `SUBJECTS[].icon` giờ là tên biểu tượng nét (earth, coins, spline, scale, grid) vẽ bằng `ic()`; tiêu đề "Chọn môn học"; chỉ môn đang học có nút xanh; ghi chú thử nghiệm bỏ khung viền.
+
 ## Quy ước cần giữ
 
 ### Nội dung
@@ -134,6 +140,7 @@ Tệp này ghi lại những gì đã làm với web học và những quy ướ
 - Thêm môn: tệp `content/<môn>-*.js` đẩy chương vào `COURSE.units` với `subject`, mã chương và mã bài không trùng môn khác; câu hỏi thêm vào `BANK[mã chương]` bằng `(window.BANK ||= {})`; thêm vào `SUBJECTS`; thêm `<script>` vào `index.html` sau `bank.js` (vì `bank.js` gán lại `window.BANK`) và trước `app.js`.
 - Hàm nào hiển thị theo môn phải dùng `UNITS`/`LESSONS`; tra cứu theo mã dùng `unitById`/`lessonById` (tìm trong mọi môn).
 - Giữ dòng chủ quyền ở trang đăng nhập và thanh menu.
+- Biểu tượng môn trong `SUBJECTS` là tên trong `ICONS` (biểu tượng nét), không dùng emoji. Emoji chỉ dùng trên nút bài học của lộ trình (chất Duolingo).
 - Môn có công thức LaTeX: đặt `tex: true` trong `SUBJECTS`; viết `$...# Ghi chú sửa đổi và quy ước (bản có tài khoản)
 
 Thư mục `web-tai-khoan` là bản tách riêng từ `web` (sau đợt 7), thêm đăng nhập và quản trị. Bài học, ôn tập, kiểm tra, mô hình 3D giống `web`. Khi sửa nội dung bài học hoặc mô hình ở một bản, hãy chép sang bản kia nếu muốn hai bản giống nhau.
