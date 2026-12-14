@@ -8,9 +8,9 @@
     try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark'; } catch (e) {}
   </script>
   <title>donalingo – Học lý thuyết theo từng bài nhỏ</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2358cc02'/><path d='M20 7v18M20 16.5a5.5 5.5 0 1 1-5.5-5.5c2.4 0 4.6 1.6 5.5 3.6' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23d8ee2e'/><path d='M20 7v18M20 16.5a5.5 5.5 0 1 1-5.5-5.5c2.4 0 4.6 1.6 5.5 3.6' fill='none' stroke='%23121214' stroke-width='3.4' stroke-linecap='round'/></svg>">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=22">
   <link id="themeBento" rel="stylesheet" href="theme-bento.css?v=3">
   <script src="theme.js?v=1"></script>
 </head>
@@ -18,7 +18,7 @@
   <div class="app">
     <!-- Thanh điều hướng -->
     <nav class="sidenav" aria-label="Điều hướng chính">
-      <a class="brand" href="#learn" data-nav="learn"><svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#58cc02"/><path d="M20 7v18M20 16.5a5.5 5.5 0 1 1-5.5-5.5c2.4 0 4.6 1.6 5.5 3.6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg><span class="brand-text">donalingo</span></a>
+      <a class="brand" href="#learn" data-nav="learn"><svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#d8ee2e"/><path d="M20 7v18M20 16.5a5.5 5.5 0 1 1-5.5-5.5c2.4 0 4.6 1.6 5.5 3.6" fill="none" stroke="#121214" stroke-width="3.4" stroke-linecap="round"/></svg><span class="brand-text">donalingo</span></a>
       <ul class="nav-list">
         <li><a href="#learn" data-nav="learn"><span class="nav-ico" data-ic="home"></span><span>Học</span></a></li>
         <li><a href="#review" data-nav="review"><span class="nav-ico" data-ic="repeat"></span><span>Ôn tập</span><span class="nav-badge" id="reviewBadge" hidden></span></a></li>
@@ -181,6 +181,6 @@
   <script src="models3d/meta.js?v=22"></script>
   <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
   <script type="module" src="models3d/index.js?v=24"></script>
-  <script src="app.js?v=19"></script>
+  <script src="app.js?v=21"></script>
 </body>
 </html>

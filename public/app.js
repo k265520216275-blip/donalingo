@@ -175,7 +175,7 @@ function confirmBox(title, text, okLabel = 'Đồng ý') {
 function confetti() {
   if (reducedMotion()) return;
   const box = el('<div class="confetti" aria-hidden="true"></div>');
-  const colors = ['#58cc02', '#1cb0f6', '#ffc800', '#ff9600', '#ce82ff', '#ff4b4b'];
+  const colors = ['#168a5b', '#2f62d0', '#e0a521', '#e07b2e', '#7c5ce0', '#d64550', '#d8ee2e'];
   for (let i = 0; i < 70; i++) {
     const p = document.createElement('i');
     p.style.left = Math.random() * 100 + 'vw';
@@ -947,7 +947,7 @@ function viewNotes(arg) {
   const u = UNITS.find((x) => x.id === arg) || UNITS[0];
   root.innerHTML = `
     <div class="page-head"><div><h1 tabindex="-1">Sổ tay</h1><p class="muted" style="margin:0">Toàn bộ lý thuyết đã chia nhỏ, đọc lại bất cứ lúc nào</p></div></div>
-    <div class="chips" role="group" aria-label="Chọn chương">${UNITS.map((x) => `<a class="chip" href="#notes/${x.id}"><span style="${x === u ? 'border-color:var(--blue);color:var(--blue);background:var(--blue-bg)' : ''}" ${x === u ? 'aria-current="page"' : ''}>${esc(x.title)}</span></a>`).join('')}</div>
+    <div class="chips" role="group" aria-label="Chọn chương">${UNITS.map((x) => `<a class="chip" href="#notes/${x.id}"><span style="${x === u ? 'border-color:var(--blue);color:var(--blue-t);background:var(--blue-bg)' : ''}" ${x === u ? 'aria-current="page"' : ''}>${esc(x.title)}</span></a>`).join('')}</div>
     <div class="chips">
       <input class="search" type="search" id="noteSearch" placeholder="Tìm, ví dụ: ${esc(SUBJ.hint)}" aria-label="Tìm kiếm trong sổ tay">
       <label class="chip"><input type="checkbox" id="tipsOnly"><span>Chỉ hiện mẹo nhớ</span></label>
