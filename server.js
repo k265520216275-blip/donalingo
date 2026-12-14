@@ -52,7 +52,7 @@ function writeJson(file, obj, backup = false) {
 }
 let users = readJson(USERS_FILE, []);
 if (SINGLE) { const pf = readJson(PROFILE_FILE, {}); if (pf.name) LOCAL_USER.name = pf.name; }
-const hasName = () => !!(process.env.DONALINGO_NAME || readJson(PROFILE_FILE, {}).name);
+const hasName = () => { const pf = readJson(PROFILE_FILE, {}); return !!(process.env.DONALINGO_NAME || pf.name || pf.skipped); };
 let sessions = readJson(SESSIONS_FILE, {}); // sha256(token) → { uid, exp }
 const saveUsers = () => writeJson(USERS_FILE, users, true);
 const saveSessions = () => writeJson(SESSIONS_FILE, sessions);
@@ -164,6 +164,8 @@ function api(req, res, url) {
   if (p === '/api/profile' && m === 'PUT') {
     if (!SINGLE) return fail(res, 404, 'Không tìm thấy');
     return readBody(req, res, (d) => {
+      // bỏ qua ở lần mở đầu: ghi nhận để không hỏi lại, vẫn gọi là "Bạn"
+      if (d.skip === true) { fs.mkdirSync(DATA_DIR, { recursive: true }); writeJson(PROFILE_FILE, { ...readJson(PROFILE_FILE, {}), skipped: true }); return send(res, 200, { ok: true, user: publicUser(LOCAL_USER) }); }
       const name = cleanName(d.name).slice(0, 40);
       if (!name) return fail(res, 400, 'Hãy nhập tên của bạn');
       fs.mkdirSync(DATA_DIR, { recursive: true });

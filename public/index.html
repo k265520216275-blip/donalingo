@@ -109,10 +109,11 @@
   <dialog id="welcomeDialog" aria-labelledby="welcomeTitle" closedby="none">
     <form class="dlg" id="welcomeForm" novalidate>
       <h1 id="welcomeTitle">Chào mừng đến với donalingo</h1>
-      <p class="muted">Cho donalingo biết tên của bạn nhé. Tên chỉ lưu trên máy này và đổi được bất cứ lúc nào trong Cài đặt.</p>
+      <p class="muted">Cho donalingo biết tên của bạn nhé. Tên chỉ lưu trên máy này. Bạn có thể bỏ qua và đặt tên sau trong Cài đặt.</p>
       <label class="auth-field"><span>Tên của bạn</span><input name="name" type="text" maxlength="40" autocomplete="given-name" required autofocus></label>
       <p class="auth-msg" role="alert" hidden></p>
       <div class="dlg-actions">
+        <button type="button" class="btn btn-secondary" id="welcomeSkip">Bỏ qua</button>
         <button type="submit" class="btn btn-primary">Bắt đầu học</button>
       </div>
     </form>
@@ -180,6 +181,6 @@
   <script src="models3d/meta.js?v=22"></script>
   <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
   <script type="module" src="models3d/index.js?v=24"></script>
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>

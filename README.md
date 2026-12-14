@@ -1,8 +1,8 @@
 # donalingo
 
-> **Lưu ý:** donalingo chỉ là **sản phẩm thử nghiệm thiết kế và nghiên cứu**, lấy cảm hứng từ cách học của Duolingo và được điều chỉnh cho phù hợp với **tiến trình học tập cá nhân**. Đây không phải sản phẩm thương mại, không liên kết hay được Duolingo bảo trợ. Nội dung bài học là bản tóm tắt tự soạn, chỉ dùng để tự ôn tập.
+> **Lưu ý:** donalingo chỉ là **sản phẩm thử nghiệm thiết kế và nghiên cứu**, lấy cảm hứng từ cách học của Duolingo và được điều chỉnh cho phù hợp với **tiến trình học tập cá nhân**. Đây không phải sản phẩm thương mại, không liên kết hay được Duolingo bảo trợ. Nội dung bài học soạn lại từ tài liệu học phần để tự ôn tập, xem mục [Nguồn nội dung](#nguồn-nội-dung).
 
-Web học lý thuyết đại học theo kiểu Duolingo: mỗi chương chia thành nhiều bài nhỏ, học vài thẻ lý thuyết rồi luyện ngay bằng câu hỏi tương tác. Có ôn tập lặp lại ngắt quãng, đề kiểm tra chấm điểm, sổ tay tra cứu, mô hình 3D, cùng hệ thống tài khoản có quản trị viên duyệt thành viên.
+Web học lý thuyết đại học theo bài nhỏ: mỗi chương chia thành nhiều bài nhỏ, học vài thẻ lý thuyết rồi luyện ngay bằng câu hỏi tương tác. Có ôn tập lặp lại ngắt quãng, đề kiểm tra chấm điểm, sổ tay tra cứu, mô hình 3D, cùng hệ thống tài khoản có quản trị viên duyệt thành viên.
 
 Chạy bằng Node.js, **không cần cài thư viện nào**. Dữ liệu lưu thành tệp JSON ngay trong thư mục dự án.
 
@@ -171,7 +171,7 @@ Chi tiết từng đợt sửa và quy ước khi sửa tiếp: xem `GHI-CHU-SUA
 
 © 2026 donalingo · Phát triển bởi **Thomas Doan** cho mục đích học tập và nghiên cứu.
 
-Đây là sản phẩm thử nghiệm thiết kế và nghiên cứu dựa trên Duolingo, phù hợp với tiến trình học tập cá nhân. "Duolingo" là nhãn hiệu của Duolingo, Inc.; dự án này không liên kết với Duolingo.
+Đây là sản phẩm thử nghiệm thiết kế và nghiên cứu, lấy cảm hứng từ cách học của Duolingo, phù hợp với tiến trình học tập cá nhân. "Duolingo" là nhãn hiệu của Duolingo, Inc.; dự án này không liên kết với Duolingo.
 
 ## Ký số
 
@@ -179,6 +179,17 @@ Code signing policy: xem [CODE_SIGNING.md](CODE_SIGNING.md). donalingo đang xin
 
 ## Giấy phép
 
-Mã nguồn phát hành theo [giấy phép MIT](LICENSE): được dùng, sửa và chia sẻ tự do, kể cả cho mục đích khác, miễn giữ lại dòng ghi bản quyền và nội dung giấy phép. Thư viện đi kèm giữ giấy phép riêng: [KaTeX](public/vendor/katex/LICENSE) và [three.js](public/vendor/three/LICENSE), cả hai cũng là MIT.
+Mã nguồn phát hành theo [giấy phép MIT](LICENSE): được dùng, sửa và chia sẻ tự do, kể cả cho mục đích khác, miễn giữ lại dòng ghi bản quyền và nội dung giấy phép. Giấy phép này **chỉ áp dụng cho mã nguồn**, không áp dụng cho nội dung bài học trong `public/content/`.
 
-Nội dung bài học là bản tóm tắt tự soạn theo khung chương trình để tự ôn tập; khi dùng lại, hãy đối chiếu với giáo trình gốc. donalingo không liên kết hay được Duolingo bảo trợ.
+Thư viện và tài nguyên của bên khác (Lucide, KaTeX, three.js, ScreenBench, Electron) giữ giấy phép riêng: xem [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+## Nguồn nội dung
+
+- **Khoa học Trái Đất và Môi trường:** soạn lại từ slide bài giảng 6 chương và 2 phiếu hoạt động học tập của giảng viên học phần. Phần lớn được viết lại thành thẻ ngắn, nhưng một số định nghĩa và số liệu giữ gần nguyên văn bài giảng. Bản quyền tài liệu gốc thuộc tác giả bài giảng.
+- **Kinh tế chính trị Mác – Lênin:** tự soạn theo giáo trình của Bộ GD&ĐT (2021, hệ không chuyên).
+- **Đại số tuyến tính, Giải tích 1:** soạn theo mục lục bài giảng và giáo trình của học phần.
+- **Pháp luật đại cương:** tự soạn theo khung giáo trình, cập nhật văn bản luật hiện hành.
+
+Nội dung chỉ dùng để tự ôn tập, không thay thế giáo trình. Nếu bạn là tác giả tài liệu gốc và muốn chỉnh sửa hoặc gỡ phần nội dung liên quan, hãy mở một issue trên GitHub, nội dung sẽ được xử lý ngay.
+
+donalingo không liên kết hay được Duolingo bảo trợ. "Duolingo" là nhãn hiệu của Duolingo, Inc.

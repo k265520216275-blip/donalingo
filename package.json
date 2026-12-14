@@ -1,8 +1,8 @@
 {
   "name": "donalingo",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
-  "description": "donalingo – sản phẩm thử nghiệm thiết kế và nghiên cứu: web học lý thuyết theo bài nhỏ dựa trên Duolingo, có tài khoản và quản trị thành viên",
+  "description": "donalingo – sản phẩm thử nghiệm thiết kế và nghiên cứu: học lý thuyết đại học theo bài nhỏ, lấy cảm hứng từ cách học của Duolingo, không liên kết với Duolingo",
   "main": "desktop/main.js",
   "scripts": {
     "start": "node server.js",
@@ -36,6 +36,8 @@
       "public/**/*",
       "desktop/**/*",
       "build/icon.png",
+      "LICENSE",
+      "THIRD-PARTY-NOTICES.md",
       "!data/**"
     ],
     "win": {

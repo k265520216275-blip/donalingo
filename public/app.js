@@ -194,7 +194,7 @@ function transition(fn) {
   t.ready.catch(() => { }); t.finished.catch(() => { }); t.updateCallbackDone.catch(() => { });
 }
 
-/* ---------- Biểu tượng nét (lucide) ---------- */
+/* ---------- Biểu tượng nét: đường nét lấy từ Lucide (https://lucide.dev), giấy phép ISC, © Lucide Contributors; xem THIRD-PARTY-NOTICES.md ---------- */
 const ICONS = {
   home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   repeat: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
@@ -1144,10 +1144,10 @@ document.addEventListener('keydown', (e) => {
 window.addEventListener('hashchange', () => { if (stage.hidden) route(); });
 /* ---------- Bản cá nhân: tên người học ---------- */
 async function saveName(name) {
-  const r = await fetch('/api/profile', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name }) });
+  const r = await fetch('/api/profile', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(name ? { name } : { skip: true }) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.ok) throw new Error(j.error || 'Không lưu được tên');
-  ME.name = j.user.name; ME.named = true;
+  ME.name = j.user.name; ME.named = !!name;
   refreshChrome(); route();
   return ME.name;
 }
@@ -1155,6 +1155,10 @@ function askName() {
   const dlg = $('#welcomeDialog'), f = $('#welcomeForm'), msg = f.querySelector('.auth-msg');
   return new Promise((done) => {
     dlg.addEventListener('cancel', (e) => e.preventDefault());
+    $('#welcomeSkip').addEventListener('click', async () => {
+      try { await saveName(''); } catch { /* không lưu được thì lần sau hỏi lại */ }
+      dlg.close(); toast('Bạn có thể đặt tên trong Cài đặt'); done();
+    });
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = f.name.value.trim();
