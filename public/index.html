@@ -82,6 +82,14 @@
           <option value="200">200 XP – Ôn thi cấp tốc</option>
         </select>
       </label>
+      <section class="account-box" id="dataBox" aria-labelledby="dataTitle" hidden>
+        <h2 id="dataTitle" class="field-label">Nơi lưu tiến độ</h2>
+        <p class="small" id="dataPath" style="overflow-wrap:anywhere"></p>
+        <div class="account-actions">
+          <button type="button" class="btn btn-secondary" id="dataChoose">Đổi thư mục…</button>
+          <button type="button" class="btn btn-secondary" id="dataReset" hidden>Về mặc định</button>
+        </div>
+      </section>
       <p class="muted small" id="saveInfo"></p>
       <div class="dlg-actions">
         <button type="button" class="btn btn-ghost-danger" id="resetBtn">Xóa toàn bộ tiến độ</button>

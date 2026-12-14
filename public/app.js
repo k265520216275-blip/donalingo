@@ -989,6 +989,7 @@ $('#openSettings').addEventListener('click', () => {
   $('#saveInfo').textContent = serverOnline
     ? (ME?.single ? 'Tiến độ được lưu ngay trên máy tính này.' : 'Tiến độ được lưu theo tài khoản trên máy chủ.')
     : 'Không kết nối được máy chủ – tiến độ tạm lưu trong trình duyệt. Hãy chạy start.bat để lưu vào máy chủ.';
+  showDataBox();
   settingsDlg.showModal();
 });
 $$('input[name="theme"]', settingsDlg).forEach((r) => r.addEventListener('change', () => setTheme(r.value)));
@@ -1143,3 +1144,20 @@ window.addEventListener('hashchange', () => { if (stage.hidden) route(); });
   if (!(await loadState())) return;
   route();
 })();
+
+/* ---------- Bản phần mềm: chọn nơi lưu tiến độ (chỉ có khi chạy trong phần mềm donalingo) ---------- */
+async function showDataBox() {
+  const D = window.donalingoDesktop, box = $('#dataBox');
+  if (!D || !box) return;
+  try {
+    const info = await D.getDataDir();
+    $('#dataPath').textContent = info.current + (info.isDefault ? ' (mặc định)' : '');
+    $('#dataReset').hidden = info.isDefault;
+    box.hidden = false;
+  } catch { box.hidden = true; }
+}
+if (window.donalingoDesktop) {
+  const flush = async () => { clearTimeout(saveTimer); try { await fetch('/api/progress', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(S) }); } catch { } };
+  document.getElementById('dataChoose')?.addEventListener('click', async () => { await flush(); await window.donalingoDesktop.chooseDataDir(); showDataBox(); });
+  document.getElementById('dataReset')?.addEventListener('click', async () => { await flush(); await window.donalingoDesktop.resetDataDir(); showDataBox(); });
+}

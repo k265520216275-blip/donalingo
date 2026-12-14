@@ -72,7 +72,7 @@ Phần mềm donalingo chạy ngay trên máy cá nhân trong một cửa sổ r
 | Linux | `donalingo-x.y.z-linux.AppImage` | Cấp quyền chạy rồi mở |
 
 - Phần mềm chưa ký số, nên lần đầu mở Windows có thể hiện "Windows protected your PC": bấm **More info → Run anyway**. macOS: nhấp chuột phải vào ứng dụng → **Open**.
-- Tiến độ học lưu ở `%APPDATA%\donalingo\data` (Windows), `~/Library/Application Support/donalingo/data` (macOS), `~/.config/donalingo/data` (Linux). Gỡ phần mềm không xoá thư mục này.
+- Tiến độ học mặc định lưu ở `%APPDATA%\donalingo\data` (Windows), `~/Library/Application Support/donalingo/data` (macOS), `~/.config/donalingo/data` (Linux). **Đổi được trong Cài đặt → Nơi lưu tiến độ** (ví dụ sang ổ D, USB hoặc thư mục OneDrive): phần mềm chép tiến độ sang thư mục mới, giữ bản cũ để an toàn, rồi khởi động lại. Gỡ phần mềm hay cập nhật đều không xoá tiến độ.
 - **Cập nhật:** mỗi lần mở, phần mềm kiểm tra trang Releases. Bản cài đặt Windows và Linux tự tải bản mới trong nền rồi hỏi khởi động lại (hoặc tự cài khi đóng phần mềm). Bản portable và macOS chỉ báo có bản mới và mở trang tải về. Tiến độ học không mất khi cập nhật.
 - **Cài đặt → Phong cách**: chọn **Bento** (mặc định) hoặc **Donalingo gốc**.
 
