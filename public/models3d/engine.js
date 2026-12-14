@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/CSS2DRenderer.js';
+import { LAND } from './land.js';
 
 export { THREE };
 const DEFS = new Map();
@@ -45,66 +46,116 @@ function renderTo(inst) {
   inst.labels.render(inst.scene, inst.camera);
 }
 
-/* ---------- Kết cấu bề mặt Trái Đất (vẽ từ bản đồ thô, làm mềm bờ biển) ---------- */
-const MAP = [
-    '...........#####....................',
-    '.....######.####.......#...#####....',
-    '..###########..###....##############',
-    '..##########......##################',
-    '.....#######.....################...',
-    '......######.....################...',
-    '.......###......########.######.....',
-    '........##......#######.#.####......',
-    '..........###.....#####.....###.....',
-    '..........#####....####......####...',
-    '..........#####....#####......###...',
-    '...........###.....###.......#####..',
-    '...........##..................##.#.',
-    '...........##.....................#.',
-    '...........#........................',
-    '....########################........',
-    '####################################',
-    '####################################',
-  ].map((r) => r.padEnd(36, '.').slice(0, 36));
+/* ---------- Kết cấu bề mặt Trái Đất (vẽ từ đường bờ biển Natural Earth) ---------- */
+/* Bản đồ đất liền: xem land.js (Natural Earth) */
 export const isLand = (lat, lon) => {
-  const r = Math.max(0, Math.min(17, Math.floor((90 - lat) / 10))), c = (((Math.floor((lon + 180) / 10)) % 36) + 36) % 36;
-  return MAP[r][c] === '#';
+  const { W, H, land } = earthBase();
+  const x = Math.floor(((((lon + 90) % 360) + 360) % 360) / 360 * W) % W, y = Math.max(0, Math.min(H - 1, Math.floor((90 - lat) / 180 * H)));
+  return land[y * W + x] > 0.5;
 };
 const texCache = new Map();
-/** Kết cấu Trái Đất. color(lat, lon, land) → '#rrggbb' để tô riêng (ví dụ theo sinh đới) */
-export function earthTexture(key = 'default', color) {
-  if (texCache.has(key)) return texCache.get(key);
-  const W = 2048, H = 1024, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-  const m = document.createElement('canvas'); m.width = W; m.height = H; const mc = m.getContext('2d');
-  mc.fillStyle = '#000'; mc.fillRect(0, 0, W, H); mc.filter = 'blur(42px)'; mc.fillStyle = '#fff';
-  for (let r = 0; r < 18; r++) for (let c = 0; c < 36; c++) if (MAP[r][c] === '#') { mc.beginPath(); mc.ellipse(((((c + 0.5) * 10 - 180 + 90 + 360) % 360) / 360) * W, (r + 0.5) * H / 18, W / 36 * 0.85, H / 18 * 0.85, 0, 0, Math.PI * 2); mc.fill(); }
-  const mask = mc.getImageData(0, 0, W, H).data, ctx = cv.getContext('2d'), img = ctx.createImageData(W, H), d = img.data;
-  const hex = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
+/* Bề mặt Trái Đất vẽ trên CPU. Trước đây 2048×1024 mất ~2,2 s và chặn trang; nay 1024×512, phần mặt nạ lục địa
+   và nhiễu tính một lần (EARTH_BASE) rồi dùng chung cho mọi kiểu tô màu, phép trộn màu tính bằng số. */
+const TW = 1024, TH = 512, TS = 2048 / TW; // TS: giữ nguyên hoa văn nhiễu như bản 2048 px
+let EARTH_BASE = null;
+function earthBase() {
+  if (EARTH_BASE) return EARTH_BASE;
+  const W = TW, H = TH;
+  // x = (kinh độ + 90)/360·W: khớp UV của SphereGeometry với sph(); vẽ thêm một bản lệch +W để phủ chỗ nối 180°
+  const drawLand = (blur) => {
+    const m = document.createElement('canvas'); m.width = W; m.height = H;
+    const mc = m.getContext('2d', { willReadFrequently: true });
+    mc.fillStyle = '#000'; mc.fillRect(0, 0, W, H); mc.filter = blur ? `blur(${blur}px)` : 'none'; mc.fillStyle = '#fff';
+    mc.beginPath();
+    for (const off of [0, W]) for (const r of LAND) {
+      for (let i = 0; i < r.length; i += 2) {
+        const x = ((r[i] / 10 + 90) / 360) * W + off, y = ((90 - r[i + 1] / 10) / 180) * H;
+        if (i) mc.lineTo(x, y); else mc.moveTo(x, y);
+      }
+      mc.closePath();
+    }
+    mc.fill('evenodd');
+    const px = mc.getImageData(0, 0, W, H).data, out = new Float32Array(W * H);
+    for (let j = 0; j < out.length; j++) out[j] = px[j * 4] / 255;
+    return out;
+  };
+  const land = drawLand(0.6), coast = drawLand(5); // coast: vùng nước nông sáng dần ra xa bờ
+  // nhiễu màu tính ở nửa độ phân giải rồi lấy mẫu lại (đủ mịn, nhanh gấp 4 lần)
   const n1 = (x, y) => Math.sin(x * 0.055 + Math.sin(y * 0.035) * 3) * Math.cos(y * 0.065 + Math.sin(x * 0.025) * 2);
   const noise = (x, y) => n1(x, y) * 0.65 + n1(x * 2.7 + 17, y * 2.7 + 9) * 0.35;
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const i = (y * W + x) * 4, lat = 90 - (y / H) * 180, lon = (((x / W) * 360 - 90 + 540) % 360) - 180; // khớp UV của SphereGeometry với sph()
-    const v = mask[i] / 255 + noise(x, y) * 0.24, land = v > 0.5, nz = noise(x * 1.7 + 5, y * 1.7);
-    const sm = (a, b, t) => { const k = Math.min(1, Math.max(0, (t - a) / (b - a))); return k * k * (3 - 2 * k); };
-    const mix = (p, q, t) => p.map((c, j) => c + (q[j] - c) * t);
-    const al = Math.abs(lat) + nz * 4;
-    let col;
-    if (color) col = hex(color(lat, lon, land));
-    else if (!land) {
-      const deep = Math.abs(lat) > 50 ? [40, 116, 170] : [28, 128, 196];
-      col = mix(deep, [92, 184, 226], sm(0.25, 0.5, v)); // nước nông ven bờ sáng hơn
-      col = mix(col, [214, 232, 242], sm(70, 76, al));
-    } else {
-      const green = mix([104, 172, 70], [86, 132, 78], sm(40, 60, al));
-      const desert = sm(12, 17, al) * (1 - sm(30, 35, al)) * sm(-28, -12, lon + nz * 8) * (1 - sm(50, 66, lon + nz * 8));
-      col = mix(green, [214, 186, 124], desert * 0.95);
-      col = mix(col, [238, 243, 246], sm(64, 70, al));
-      col = mix(col, [70, 128, 58], sm(0.55, 0.9, v) * 0.18); // nội địa đậm hơn một chút
+  const hw = W / 2, hh = H / 2, nzH = new Float32Array(hw * hh), grH = new Float32Array(hw * hh);
+  for (let y = 0; y < hh; y++) for (let x = 0; x < hw; x++) { const X = x * TS * 2, Y = y * TS * 2, j = y * hw + x; nzH[j] = noise(X * 1.7 + 5, Y * 1.7); grH[j] = 1 + noise(X * 3, Y * 3) * 0.05; }
+  const nz = new Float32Array(W * H), gr = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const j = (y >> 1) * hw + (x >> 1); nz[y * W + x] = nzH[j]; gr[y * W + x] = grH[j]; }
+  return (EARTH_BASE = { W, H, land, coast, nz, gr });
+}
+const smooth = (a, b, t) => { const k = t <= a ? 0 : t >= b ? 1 : (t - a) / (b - a); return k * k * (3 - 2 * k); };
+const hexRGB = (s) => [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)];
+/* Thủ đô Hà Nội và hai quần đảo Hoàng Sa, Trường Sa của Việt Nam (vĩ độ, kinh độ): chỉ đánh dấu trên bề mặt, không ghi chữ */
+export const VN_MARKS = {
+  hanoi: [21.03, 105.85],
+  hoangSa: [16.5, 112.0], // trải khoảng 15,7–17,1° B, 111,2–112,9° Đ
+  truongSa: [10.0, 114.3], // trải khoảng 6,5–12° B, 111,5–117,8° Đ
+};
+const texXY = (lat, lon, W, H) => [((((lon + 90) % 360) + 360) % 360) / 360 * W, (90 - lat) / 180 * H];
+function paintVN(g, W, H) {
+  const k = W / 1024;
+  // quần đảo: cụm chấm đảo nhỏ trong vòng nét đứt
+  const islands = (lat, lon, rx, ry, dots) => {
+    const [x, y] = texXY(lat, lon, W, H);
+    g.save(); g.setLineDash([2.5 * k, 2 * k]); g.lineWidth = 1.6 * k; g.strokeStyle = 'rgba(255,255,255,.9)';
+    g.beginPath(); g.ellipse(x, y, rx * k, ry * k, 0, 0, Math.PI * 2); g.stroke(); g.restore();
+    g.fillStyle = '#f4d35e';
+    for (const [dx, dy] of dots) { g.beginPath(); g.arc(x + dx * k, y + dy * k, 1.5 * k, 0, Math.PI * 2); g.fill(); }
+  };
+  islands(...VN_MARKS.hoangSa, 7, 6, [[-3, -1], [-1, 2], [1, -2], [3, 1], [0, 0], [2, 3]]);
+  islands(...VN_MARKS.truongSa, 10, 9, [[-6, 3], [-4, -2], [-2, 4], [0, -4], [1, 1], [3, -1], [4, 4], [6, -3], [-1, -1], [5, 1]]);
+  // ngôi sao đỏ viền trắng ở Hà Nội
+  const [x, y] = texXY(...VN_MARKS.hanoi, W, H), R = 8 * k, r = R * 0.42;
+  g.beginPath();
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r : R; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+  g.closePath(); g.fillStyle = '#da251d'; g.fill(); g.lineWidth = 1.6 * k; g.strokeStyle = '#ffde00'; g.stroke();
+}
+/** Kết cấu Trái Đất. color(lat, lon, land) → '#rrggbb' để tô riêng (ví dụ theo sinh đới).
+ *  o.latOnly: màu chỉ phụ thuộc vĩ độ và đất/biển, cho phép nhớ màu theo từng hàng ảnh (nhanh hơn nhiều). */
+export function earthTexture(key = 'default', color, o = {}) {
+  if (texCache.has(key)) return texCache.get(key);
+  const { W, H, land: LM, coast, nz, gr } = earthBase();
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d'), img = ctx.createImageData(W, H), d = img.data;
+  const hexCache = new Map(), rgbOf = (s) => { let c = hexCache.get(s); if (!c) hexCache.set(s, (c = hexRGB(s))); return c; };
+  let r = 0, g = 0, b = 0;
+  const mixTo = (R, G, B, t) => { r += (R - r) * t; g += (G - g) * t; b += (B - b) * t; };
+  for (let y = 0; y < H; y++) {
+    const lat = 90 - ((y + 0.5) / H) * 180, alat = Math.abs(lat);
+    let rowLand = null, rowSea = null; // màu nhớ theo hàng khi latOnly
+    for (let x = 0; x < W; x++) {
+      const j = y * W + x, i = j * 4, land = LM[j] > 0.5, vv = land ? 0.5 + LM[j] * 0.5 : coast[j] * 0.5;
+      if (color) {
+        let c;
+        if (o.latOnly) c = land ? (rowLand ||= rgbOf(color(lat, 0, true))) : (rowSea ||= rgbOf(color(lat, 0, false)));
+        else c = rgbOf(color(lat, (((x / W) * 360 - 90 + 540) % 360) - 180, land));
+        r = c[0]; g = c[1]; b = c[2];
+      } else {
+        const al = alat + nz[j] * 4;
+        if (!land) {
+          if (alat > 50) { r = 40; g = 116; b = 170; } else { r = 28; g = 128; b = 196; }
+          mixTo(92, 184, 226, smooth(0.25, 0.5, vv)); // nước nông ven bờ sáng hơn
+          mixTo(214, 232, 242, smooth(70, 76, al));
+        } else {
+          const lon = (((x / W) * 360 - 90 + 540) % 360) - 180, t = smooth(40, 60, al), ln = lon + nz[j] * 8;
+          r = 104 + (86 - 104) * t; g = 172 + (132 - 172) * t; b = 70 + (78 - 70) * t;
+          const desert = smooth(12, 17, al) * (1 - smooth(30, 35, al)) * smooth(-28, -12, ln) * (1 - smooth(50, 66, ln));
+          mixTo(214, 186, 124, desert * 0.95);
+          mixTo(238, 243, 246, smooth(64, 70, al));
+          mixTo(70, 128, 58, smooth(0.55, 0.9, vv) * 0.18); // nội địa đậm hơn một chút
+        }
+      }
+      const k = gr[j]; d[i] = r * k; d[i + 1] = g * k; d[i + 2] = b * k; d[i + 3] = 255;
     }
-    const k = 1 + noise(x * 3, y * 3) * 0.05;
-    d[i] = col[0] * k; d[i + 1] = col[1] * k; d[i + 2] = col[2] * k; d[i + 3] = 255;
   }
   ctx.putImageData(img, 0, 0);
+  if (o.vn !== false) paintVN(ctx, W, H);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   texCache.set(key, t); return t;
 }
@@ -270,7 +321,10 @@ export function mount(host) {
     cone: (r, h, color, pos, o = {}) => M(new THREE.ConeGeometry(r, h, o.seg || 24), color, pos, o),
     torus: (R0, r, color, pos, o = {}) => M(new THREE.TorusGeometry(R0, r, 16, o.seg || 96, o.arc || Math.PI * 2), color, pos, o),
     /** quả địa cầu có kết cấu Trái Đất */
-    globe(r = 1, o = {}) { const m = M(new THREE.SphereGeometry(r, 96, 64), mat(null, { map: o.tex || earthTexture(), rough: 0.9, fresh: true }), o.pos, o); m.material.color.set(0xffffff); return m; },
+    globe(r = 1, o = {}) {
+      const m = M(new THREE.SphereGeometry(r, 96, 64), mat(null, { map: o.tex || earthTexture(), rough: 0.9, fresh: true }), o.pos, o); m.material.color.set(0xffffff);
+      return m;
+    },
     /** địa hình: terrain({ w, d, seg, height(x,z), color(x,z,y) → hex, base, side }) */
     terrain(o) {
       const { w = 10, d: dd = 6, seg = 120, height = () => 0, color = () => '#7cc644', base = 1, side = '#8a6a4f', pos } = o;

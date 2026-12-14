@@ -1,6 +1,6 @@
 {
   "name": "donalingo",
-  "version": "1.2.2",
+  "version": "1.3.0",
   "private": true,
   "description": "donalingo – sản phẩm thử nghiệm thiết kế và nghiên cứu: học lý thuyết đại học theo bài nhỏ, lấy cảm hứng từ cách học của Duolingo, không liên kết với Duolingo",
   "main": "desktop/main.js",

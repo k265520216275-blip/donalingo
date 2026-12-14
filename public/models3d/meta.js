@@ -49,17 +49,33 @@
     { id: 'pollution', title: 'Phú dưỡng & khuếch đại sinh học', lessons: ['c6l5'] },
   ];
   const byId = (id) => LIST.find((m) => m.id === id);
-  const queue = new Set();
+  /* Chỉ dựng mô hình khi sắp cuộn tới (Sổ tay chương II có 16 mô hình), và dựng lần lượt từng cái
+     để trang không đứng hình. */
+  const queue = new Set(), ready = [];
+  let pumping = false;
+  const pump = () => {
+    if (pumping || !api.engine) return; pumping = true;
+    const step = () => {
+      const h = ready.shift();
+      if (!h) { pumping = false; return; }
+      if (h.isConnected) api.engine.mount(h);
+      setTimeout(step, 0); // nhường trình duyệt vẽ và nhận thao tác giữa hai mô hình
+    };
+    step();
+  };
+  const near = typeof IntersectionObserver === 'function' ? new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    near.unobserve(e.target); queue.delete(e.target); ready.push(e.target); pump();
+  }), { rootMargin: '600px 0px' }) : null;
   const api = {
     list: LIST, byId, engine: null,
     mount(host) {
       if (!host || host._m3q) return; host._m3q = true;
-      if (api.engine) return api.engine.mount(host);
       host.innerHTML = '<div class="m3-stage m3-loading"><span>Đang tải mô hình</span></div>';
-      queue.add(host);
+      if (near) { queue.add(host); near.observe(host); } else { ready.push(host); pump(); }
     },
     mountAll(root = document) { root.querySelectorAll('.model3d[data-model]').forEach((h) => api.mount(h)); },
-    ready(engine) { api.engine = engine; queue.forEach((h) => h.isConnected && engine.mount(h)); queue.clear(); },
+    ready(engine) { api.engine = engine; pump(); },
   };
   window.MODELS3D = api;
 })();

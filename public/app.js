@@ -968,7 +968,9 @@ function viewNotes(arg) {
     $$('[data-learn]', root).forEach((b) => b.addEventListener('click', () => startLesson(b.dataset.learn)));
     window.MODELS3D?.mountAll($('#notesBody'));
   };
-  $('#noteSearch').addEventListener('input', draw);
+  // gõ tìm kiếm: chờ ngừng gõ 250 ms mới vẽ lại (mỗi lần vẽ lại phải dựng lại nội dung và mô hình 3D)
+  let searchTimer = 0;
+  $('#noteSearch').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(draw, 250); });
   $('#tipsOnly').addEventListener('change', draw);
   draw();
 }

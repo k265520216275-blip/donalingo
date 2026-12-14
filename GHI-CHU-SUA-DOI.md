@@ -50,6 +50,8 @@ Thư mục `web-tai-khoan` là bản chính, đang phát triển tiếp: bản w
 - Ở chế độ tối, chữ đen đặt trên khối màu phải đặt màu chữ rõ ràng (đã gặp ở ô Mẹo nhớ của Bento). Chữ màu xanh dùng `--blue-t`/`--green-t`, không dùng `--blue`/`--green-d` (quá tối trên nền tối).
 - Thông báo `toast()` bị hộp thoại mở (`showModal`) che: phản hồi trong hộp thoại phải hiện ngay trong hộp (ví dụ nút đổi chữ thành "Đã lưu").
 - Electron vẽ ảnh ngoài màn hình (offscreen) bị treo trên máy này; muốn tạo ảnh PNG thì vẽ bằng canvas trong trình duyệt.
+- Đừng làm việc nặng trên CPU lúc dựng trang (trước đây quả địa cầu tự vẽ 2048×1024 điểm mất ~2,2 s mỗi lần, làm Sổ tay đứng hình). Đo bằng `PerformanceObserver` loại `longtask`; việc nào trên 100 ms thì làm nhỏ lại, tính trước hoặc chia nhỏ.
+- MinGW (bộ biên dịch GNU) không đọc được đường dẫn có dấu tiếng Việt; nếu cần biên dịch mã gốc thì đặt thư mục biên dịch ở đường dẫn không dấu.
 - Bộ cài NSIS có thể xoá thư mục cài khi cập nhật: không bao giờ lưu dữ liệu trong `D:\donalingo`.
 
 ### Dữ liệu trên máy của bạn
@@ -113,6 +115,11 @@ Thư mục `web-tai-khoan` là bản chính, đang phát triển tiếp: bản w
 - Khi soạn bài từ tài liệu của giảng viên hoặc giáo trình: **viết lại bằng lời của mình**, không chép nguyên câu. Đã đo phần Khoa học Trái Đất: khoảng 13–15% số chữ trùng nguyên văn slide (đoạn 8 từ trở lên), cần giảm dần.
 - Dùng thư viện, biểu tượng, phông chữ hay ảnh của bên khác: ghi vào `THIRD-PARTY-NOTICES.md` kèm giấy phép; biểu tượng mới chép từ Lucide thì vẫn giữ ghi công ISC.
 - Không ghi tên giảng viên, tên trường hay thông tin cá nhân vào kho công khai nếu chưa hỏi.
+
+### Quả địa cầu
+- Đường bờ biển lấy từ `models3d/land.js` (Natural Earth, phạm vi công cộng). Muốn chi tiết hơn thì gói lại từ `ne_50m_land.geojson`, giữ tệp dưới khoảng 250 KB.
+- Mọi quả địa cầu đánh dấu ngôi sao đỏ ở Hà Nội và cụm đảo Hoàng Sa, Trường Sa (`VN_MARKS`, `paintVN` trong `engine.js`). **Chỉ đánh dấu, không ghi chữ** lên quả địa cầu (người dùng thấy chữ chiếm chỗ, khó chịu).
+- Mô hình 3D chỉ được dựng khi sắp cuộn tới và dựng lần lượt (`meta.js`); đừng gọi `engine.mount` trực tiếp cho nhiều mô hình cùng lúc.
 
 ### Kỹ thuật
 - Mỗi lần sửa CSS hoặc JS, tăng số `?v=` của tệp đó trong `index.html` để trình duyệt nạp bản mới.
@@ -251,3 +258,9 @@ Thư mục `web-tai-khoan` là bản chính, đang phát triển tiếp: bản w
 - Bỏ bảng màu trùng mã màu thương hiệu Duolingo. Màu mới: nền giấy ấm `#fbfaf7`, lục bảo `#168a5b`, coban `#2f62d0`, đỏ son `#d64550`, cam đất `#e07b2e`, tím `#7c5ce0`, vàng nghệ `#e0a521`; nền tối xám than `#14161a`. Thêm `--blue-t` cho chữ.
 - Logo và biểu tượng tab đổi sang xanh chanh, chữ đen mực. Màu minh hoạ trong mô hình 3D giữ nguyên.
 - Việc còn để ngỏ: tên "donalingo" vẫn gần "Duolingo"; viết lại các câu trùng nguyên văn slide môn Khoa học Trái Đất.
+
+### Đợt 19: Sổ tay mở nhanh, bản đồ Trái Đất thật (v1.3.0)
+- Sổ tay chậm vì quả địa cầu tự vẽ bề mặt 2048×1024 trên CPU (~2,2 s mỗi lần, mô hình "interior" và "biomes") và mọi mô hình của chương được dựng cùng lúc. Nay: bề mặt 1024×512, mặt nạ đất và nhiễu tính một lần dùng chung, `latOnly` cho kiểu tô theo vĩ độ (13 ms); mô hình dựng khi sắp cuộn tới, lần lượt từng cái; ô tìm kiếm chờ 250 ms. Chương I: 3,3 s → 0,3 s; chương V: 3,0 s → 0,02 s.
+- Bản đồ thật từ Natural Earth thay cho lưới thô 10°; `isLand` tra trên mặt nạ thật.
+- Đánh dấu Hà Nội (ngôi sao đỏ viền vàng), Hoàng Sa và Trường Sa (cụm chấm đảo trong vòng nét đứt), không ghi chữ.
+- Đã thử bản viết bằng Rust (máy chủ Rust + WebView2, tệp .exe 5 MB) rồi xoá theo yêu cầu; bộ công cụ Rust bản GNU vẫn còn trên máy.

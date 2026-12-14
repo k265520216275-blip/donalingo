@@ -7,6 +7,7 @@ donalingo dùng các thành phần dưới đây. Mỗi thành phần giữ gi�
 | [Lucide](https://lucide.dev) | Đường nét các biểu tượng trong `public/app.js` (`ICONS`), sao chép từ bộ biểu tượng Lucide | ISC (phần gốc từ Feather: MIT) | © Lucide Contributors 2026; © Cole Bemis 2013–2023 (Feather) |
 | [KaTeX](https://katex.org) | Hiển thị công thức toán, `public/vendor/katex/` | MIT, xem `public/vendor/katex/LICENSE` | © 2013-2020 Khan Academy and other contributors |
 | [three.js](https://threejs.org) | Mô hình 3D, `public/vendor/three/` | MIT, xem `public/vendor/three/LICENSE` | © 2010-2026 three.js authors |
+| [Natural Earth](https://www.naturalearthdata.com) | Đường bờ biển trên quả địa cầu trong mô hình 3D, `public/models3d/land.js` (từ `ne_50m_land`, đã làm gọn) | Phạm vi công cộng | Made with Natural Earth |
 | [ScreenBench](https://screenbench.dev), bộ phong cách "bento" | Bảng màu và cách bo góc của `public/theme-bento.css` phỏng theo bộ phong cách này | MIT | © 2026 ScreenBench |
 | [Electron](https://www.electronjs.org) | Bản phần mềm (đi kèm bộ cài) | MIT; giấy phép của Electron và Chromium nằm trong thư mục cài: `LICENSE.electron.txt`, `LICENSES.chromium.html` | © Electron contributors, © GitHub Inc. |
 | [electron-updater](https://www.electron.build/auto-update) | Tự cập nhật | MIT | © Loopline Systems, electron-builder contributors |

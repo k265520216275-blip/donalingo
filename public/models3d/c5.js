@@ -24,7 +24,7 @@ def('biomes', {
       if (Math.abs(lat) >= 75) return '#eef3f6';
       const i = band(lat), col = i < 0 ? '#a9b59a' : B[i][3];
       return sel < 0 || i === sel ? col : mixHex(col, '#c9ccc6', 0.72);
-    });
+    }, { latOnly: true }); // màu chỉ theo vĩ độ
     const earth = c.globe(1.3, { tex: tex(-1) });
     const spin = c.group(); spin.add(earth); earth.position.set(0, 0, 0);
     const eq = c.torus(1.312, 0.006, '#8b97a0', [0, 0, 0], { shadow: false }); eq.rotation.x = Math.PI / 2;
