@@ -583,3 +583,10 @@ dialog:modal { overscroll-behavior: contain; }
 .auth-note { max-width: 420px; margin: 16px auto 0; padding: 0 16px; text-align: center; }
 #subjectIcon { display: grid; place-items: center; color: var(--muted); }
 #subjectIcon .ico { width: 20px; height: 20px; }
+
+/* Bản cá nhân: tên người học */
+.name-row { display: flex; gap: 8px; align-items: center; }
+.name-row input { flex: 1; min-width: 0; font: inherit; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); }
+.name-row input:focus { outline: none; border-color: var(--blue); }
+.hello { margin: 0 0 8px; font-size: 1.05rem; color: var(--muted); }
+.hello b { color: var(--text); }

@@ -168,3 +168,5 @@ dialog { border-radius: 28px; box-shadow: none; }
 .chips a.chip span[aria-current] { background: var(--text) !important; color: var(--bg) !important; border-color: transparent !important; }
 /* thanh thành tích: biểu tượng giữ màu, con số theo màu chữ chính cho dễ đọc */
 .stat b { color: var(--text); }
+.name-row input { border-radius: 999px; padding: 10px 16px; }
+.name-row input:focus { border-color: var(--text); }

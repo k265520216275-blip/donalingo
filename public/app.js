@@ -82,9 +82,9 @@ let saveTimer = null;
 async function loadMe() {
   const r = await fetch('/api/me', { cache: 'no-store' });
   if (r.status === 401) { toLogin(); return false; }
-  const j = await r.json(); ME = j.user; ME.single = !!j.single; pendingCount = j.pending || 0;
+  const j = await r.json(); ME = j.user; ME.single = !!j.single; ME.named = j.named !== false; pendingCount = j.pending || 0;
   // bản cá nhân: không có tài khoản nên ẩn khung Tài khoản trong Cài đặt
-  if (ME.single) { const ab = document.querySelector('.account-box'); if (ab) ab.hidden = true; }
+  if (ME.single) { const ab = document.querySelector('.account-box'); if (ab) ab.hidden = true; const nb = document.getElementById('nameBox'); if (nb) nb.hidden = false; }
   return true;
 }
 async function loadState() {
@@ -252,7 +252,7 @@ function renderSide() {
   const due = weakDue().length;
   const exams = subjectExams(), lastExam = exams[exams.length - 1];
   const total = LESSONS.length, done = doneCount();
-  $('#sidepanel').innerHTML = `
+  $('#sidepanel').innerHTML = `${ME?.single && ME.named ? `<p class="hello">Chào <b>${esc(ME.name)}</b></p>` : ''}
     <div class="panel-stats">
       <span class="stat stat-streak" title="Chuỗi ngày học">${ic('flame')} <b>${streakNow()}</b></span>
       <span class="stat stat-xp" title="Tổng XP">${ic('zap')} <b>${S.xp}</b></span>
@@ -314,6 +314,7 @@ function viewSubjects(root) {
   root.innerHTML = `
     <header class="pick-head">
       <div class="pick-brand">${$('.brand-logo')?.outerHTML || ''}<span>donalingo</span></div>
+      ${ME?.single && ME.named ? `<p class="hello">Chào <b>${esc(ME.name)}</b></p>` : ''}
       <h1 tabindex="-1">Chọn môn học</h1>
       <p class="muted">Mỗi môn có lộ trình, ôn tập, kiểm tra và sổ tay riêng. XP và chuỗi ngày tính chung.</p>
       <p class="pick-note">Sản phẩm thử nghiệm thiết kế và nghiên cứu, lấy cảm hứng từ Duolingo, phục vụ tiến trình học tập cá nhân. Không liên kết với Duolingo.</p>
@@ -985,6 +986,7 @@ $('#openSettings').addEventListener('click', () => {
   $$('input[name="theme"]', settingsDlg).forEach((r) => (r.checked = r.value === themeMeta.content));
   $('#soundToggle').checked = S.settings.sound;
   $('#goalSelect').value = String(S.settings.goal);
+  if (ME?.single) $('#nameInput').value = ME.name || '';
   $('#accountName').textContent = ME ? `${ME.name} · @${ME.username}${ME.role === 'admin' ? ' · quản trị viên' : ''}` : '';
   $('#saveInfo').textContent = serverOnline
     ? (ME?.single ? 'Tiến độ được lưu ngay trên máy tính này.' : 'Tiến độ được lưu theo tài khoản trên máy chủ.')
@@ -1140,9 +1142,42 @@ document.addEventListener('keydown', (e) => {
 
 /* ---------- Khởi động ---------- */
 window.addEventListener('hashchange', () => { if (stage.hidden) route(); });
+/* ---------- Bản cá nhân: tên người học ---------- */
+async function saveName(name) {
+  const r = await fetch('/api/profile', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.ok) throw new Error(j.error || 'Không lưu được tên');
+  ME.name = j.user.name; ME.named = true;
+  refreshChrome(); route();
+  return ME.name;
+}
+function askName() {
+  const dlg = $('#welcomeDialog'), f = $('#welcomeForm'), msg = f.querySelector('.auth-msg');
+  return new Promise((done) => {
+    dlg.addEventListener('cancel', (e) => e.preventDefault());
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = f.name.value.trim();
+      if (!name) { msg.textContent = 'Hãy nhập tên của bạn'; msg.hidden = false; f.name.focus(); return; }
+      try { await saveName(name); dlg.close(); toast(`Chào ${ME.name}, mình bắt đầu thôi`); done(); }
+      catch (err) { msg.textContent = err.message; msg.hidden = false; }
+    });
+    dlg.showModal();
+  });
+}
+$('#nameSave')?.addEventListener('click', async () => {
+  const name = $('#nameInput').value.trim();
+  if (!name) { $('#nameInput').focus(); toast('Hãy nhập tên của bạn'); return; }
+  const b = $('#nameSave');
+  try { await saveName(name); $('#nameInput').value = ME.name; b.textContent = 'Đã lưu'; b.disabled = true; setTimeout(() => { b.textContent = 'Lưu tên'; b.disabled = false; }, 1600); }
+  catch (err) { b.textContent = err.message.length < 20 ? err.message : 'Chưa lưu được'; setTimeout(() => { b.textContent = 'Lưu tên'; }, 2000); }
+});
+$('#nameInput')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#nameSave').click(); } });
+
 (async () => {
   if (!(await loadState())) return;
   route();
+  if (ME.single && !ME.named) await askName();
 })();
 
 /* ---------- Bản phần mềm: chọn nơi lưu tiến độ (chỉ có khi chạy trong phần mềm donalingo) ---------- */

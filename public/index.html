@@ -10,8 +10,8 @@
   <title>donalingo – Học lý thuyết theo từng bài nhỏ</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2358cc02'/><path d='M20 7v18M20 16.5a5.5 5.5 0 1 1-5.5-5.5c2.4 0 4.6 1.6 5.5 3.6' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/></svg>">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="styles.css?v=19">
-  <link id="themeBento" rel="stylesheet" href="theme-bento.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=20">
+  <link id="themeBento" rel="stylesheet" href="theme-bento.css?v=3">
   <script src="theme.js?v=1"></script>
 </head>
 <body>
@@ -62,6 +62,13 @@
           <button type="button" class="btn btn-secondary" id="logoutBtn"><span data-ic="logout"></span>Đăng xuất</button>
         </div>
       </section>
+      <section class="account-box" id="nameBox" aria-labelledby="nameTitle" hidden>
+        <h2 id="nameTitle" class="field-label">Tên của bạn</h2>
+        <div class="name-row">
+          <input id="nameInput" type="text" maxlength="40" autocomplete="given-name" aria-labelledby="nameTitle">
+          <button type="button" class="btn btn-secondary" id="nameSave">Lưu tên</button>
+        </div>
+      </section>
       <fieldset class="seg">
         <legend>Giao diện</legend>
         <label><input type="radio" name="theme" value="light dark"> <span>Theo hệ thống</span></label>
@@ -94,6 +101,19 @@
       <div class="dlg-actions">
         <button type="button" class="btn btn-ghost-danger" id="resetBtn">Xóa toàn bộ tiến độ</button>
         <button value="close" class="btn btn-primary" autofocus>Xong</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Bản cá nhân: hỏi tên ở lần mở đầu -->
+  <dialog id="welcomeDialog" aria-labelledby="welcomeTitle" closedby="none">
+    <form class="dlg" id="welcomeForm" novalidate>
+      <h1 id="welcomeTitle">Chào mừng đến với donalingo</h1>
+      <p class="muted">Cho donalingo biết tên của bạn nhé. Tên chỉ lưu trên máy này và đổi được bất cứ lúc nào trong Cài đặt.</p>
+      <label class="auth-field"><span>Tên của bạn</span><input name="name" type="text" maxlength="40" autocomplete="given-name" required autofocus></label>
+      <p class="auth-msg" role="alert" hidden></p>
+      <div class="dlg-actions">
+        <button type="submit" class="btn btn-primary">Bắt đầu học</button>
       </div>
     </form>
   </dialog>
@@ -160,6 +180,6 @@
   <script src="models3d/meta.js?v=22"></script>
   <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
   <script type="module" src="models3d/index.js?v=24"></script>
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>

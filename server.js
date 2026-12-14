@@ -23,6 +23,8 @@ const TRUST_PROXY = process.env.TRUST_PROXY === '1';
 const SINGLE = process.env.DONALINGO_SINGLE === '1';
 const HOST = process.env.HOST || (SINGLE ? '127.0.0.1' : '0.0.0.0');
 const LOCAL_USER = { id: 'ban', username: 'ban', name: process.env.DONALINGO_NAME || 'Bạn', role: 'member', status: 'approved', createdAt: '2026-01-01T00:00:00.000Z' };
+// bản cá nhân: tên người học lưu trong profile.json cạnh tiến độ, đặt ở lần mở đầu và đổi trong Cài đặt
+const PROFILE_FILE = path.join(DATA_DIR, 'profile.json');
 
 fs.mkdirSync(PROGRESS_DIR, { recursive: true });
 
@@ -49,6 +51,8 @@ function writeJson(file, obj, backup = false) {
   fs.renameSync(tmp, file);
 }
 let users = readJson(USERS_FILE, []);
+if (SINGLE) { const pf = readJson(PROFILE_FILE, {}); if (pf.name) LOCAL_USER.name = pf.name; }
+const hasName = () => !!(process.env.DONALINGO_NAME || readJson(PROFILE_FILE, {}).name);
 let sessions = readJson(SESSIONS_FILE, {}); // sha256(token) → { uid, exp }
 const saveUsers = () => writeJson(USERS_FILE, users, true);
 const saveSessions = () => writeJson(SESSIONS_FILE, sessions);
@@ -154,7 +158,19 @@ function api(req, res, url) {
   if (!me) return fail(res, 401, 'Cần đăng nhập');
 
   if (p === '/api/me' && m === 'GET') {
-    return send(res, 200, { ok: true, single: SINGLE, user: publicUser(me), pending: me.role === 'admin' ? users.filter((u) => u.status === 'pending').length : 0 });
+    return send(res, 200, { ok: true, single: SINGLE, named: SINGLE ? hasName() : true, user: publicUser(me), pending: me.role === 'admin' ? users.filter((u) => u.status === 'pending').length : 0 });
+  }
+
+  if (p === '/api/profile' && m === 'PUT') {
+    if (!SINGLE) return fail(res, 404, 'Không tìm thấy');
+    return readBody(req, res, (d) => {
+      const name = cleanName(d.name).slice(0, 40);
+      if (!name) return fail(res, 400, 'Hãy nhập tên của bạn');
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+      writeJson(PROFILE_FILE, { ...readJson(PROFILE_FILE, {}), name });
+      LOCAL_USER.name = name;
+      send(res, 200, { ok: true, user: publicUser(LOCAL_USER) });
+    });
   }
 
   if (p === '/api/password' && m === 'POST') return readBody(req, res, (d) => {
