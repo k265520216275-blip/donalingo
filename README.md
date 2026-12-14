@@ -171,3 +171,9 @@ Chi tiết từng đợt sửa và quy ước khi sửa tiếp: xem `GHI-CHU-SUA
 © 2026 donalingo · Phát triển bởi **Thomas Doan** cho mục đích học tập và nghiên cứu.
 
 Đây là sản phẩm thử nghiệm thiết kế và nghiên cứu dựa trên Duolingo, phù hợp với tiến trình học tập cá nhân. "Duolingo" là nhãn hiệu của Duolingo, Inc.; dự án này không liên kết với Duolingo.
+
+## Giấy phép
+
+Mã nguồn phát hành theo [giấy phép MIT](LICENSE): được dùng, sửa và chia sẻ tự do, kể cả cho mục đích khác, miễn giữ lại dòng ghi bản quyền và nội dung giấy phép. Thư viện đi kèm giữ giấy phép riêng: [KaTeX](public/vendor/katex/LICENSE) và [three.js](public/vendor/three/LICENSE), cả hai cũng là MIT.
+
+Nội dung bài học là bản tóm tắt tự soạn theo khung chương trình để tự ôn tập; khi dùng lại, hãy đối chiếu với giáo trình gốc. donalingo không liên kết hay được Duolingo bảo trợ.
