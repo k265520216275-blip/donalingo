@@ -19,6 +19,10 @@ const SESSION_DAYS = 30;
 const ADMIN_USERNAME = (process.env.ADMIN_USERNAME || '').trim().toLowerCase();
 const FIRST_IS_ADMIN = !ADMIN_USERNAME;
 const TRUST_PROXY = process.env.TRUST_PROXY === '1';
+// Bản một người dùng (phần mềm trên máy cá nhân): không đăng nhập, không quản trị, chỉ nghe trên chính máy này.
+const SINGLE = process.env.DONALINGO_SINGLE === '1';
+const HOST = process.env.HOST || (SINGLE ? '127.0.0.1' : '0.0.0.0');
+const LOCAL_USER = { id: 'ban', username: 'ban', name: process.env.DONALINGO_NAME || 'Bạn', role: 'member', status: 'approved', createdAt: '2026-01-01T00:00:00.000Z' };
 
 fs.mkdirSync(PROGRESS_DIR, { recursive: true });
 
@@ -34,7 +38,7 @@ const MIME = {
   '.webmanifest': 'application/manifest+json',
 };
 // Trang và tệp mở được khi chưa đăng nhập
-const PUBLIC_FILES = new Set(['/login.html', '/login.js', '/styles.css', '/healthz']);
+const PUBLIC_FILES = new Set(['/login.html', '/login.js', '/styles.css', '/theme-bento.css', '/theme.js', '/healthz']);
 
 /* ---------- Lưu trữ JSON (ghi nguyên tử: tệp tạm → đổi tên) ---------- */
 const readJson = (file, fallback) => { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; } };
@@ -76,6 +80,7 @@ function cookie(req) {
 }
 /** Người dùng của yêu cầu này, chỉ khi tài khoản đang được duyệt */
 function currentUser(req) {
+  if (SINGLE) return LOCAL_USER;
   const t = cookie(req).sid; if (!t) return null;
   const s = sessions[sha(t)]; if (!s) return null;
   if (s.exp < Date.now()) { delete sessions[sha(t)]; saveSessions(); return null; }
@@ -114,6 +119,8 @@ const USERNAME = /^[a-z0-9._-]{3,32}$/;
 /* ---------- API ---------- */
 function api(req, res, url) {
   const p = url.pathname, m = req.method;
+  // bản một người dùng: không có đăng ký, đăng nhập, đổi mật khẩu, quản trị
+  if (SINGLE && (/^\/api\/(register|login|logout|password)$/.test(p) || p.startsWith('/api/admin/'))) return fail(res, 404, 'Bản cá nhân không dùng tài khoản');
 
   if (p === '/api/register' && m === 'POST') return readBody(req, res, (d) => {
     const username = String(d.username || '').trim().toLowerCase(), name = cleanName(d.name), pw = String(d.password || '');
@@ -147,7 +154,7 @@ function api(req, res, url) {
   if (!me) return fail(res, 401, 'Cần đăng nhập');
 
   if (p === '/api/me' && m === 'GET') {
-    return send(res, 200, { ok: true, user: publicUser(me), pending: me.role === 'admin' ? users.filter((u) => u.status === 'pending').length : 0 });
+    return send(res, 200, { ok: true, single: SINGLE, user: publicUser(me), pending: me.role === 'admin' ? users.filter((u) => u.status === 'pending').length : 0 });
   }
 
   if (p === '/api/password' && m === 'POST') return readBody(req, res, (d) => {
@@ -230,6 +237,8 @@ if (ADMIN_USERNAME && !users.some((u) => u.username === ADMIN_USERNAME)) {
 }
 
 const server = http.createServer((req, res) => {
+  // bản một người dùng không có mật khẩu: chỉ nhận yêu cầu gửi tới chính máy này (chặn trang web lạ đổi tên miền trỏ về máy)
+  if (SINGLE && !/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(req.headers.host || '')) return send(res, 403, 'Forbidden', 'text/plain');
   const url = new URL(req.url, 'http://localhost');
   if (url.pathname === '/healthz') return send(res, 200, { ok: true });
   if (url.pathname.startsWith('/api/')) return api(req, res, url);
@@ -252,7 +261,8 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, '0.0.0.0', () => {
+server.listen(PORT, HOST, () => {
+  if (SINGLE) { console.log(`donalingo (bản cá nhân) đang chạy: http://localhost:${server.address().port}  ·  dữ liệu: ${DATA_DIR}`); return; }
   console.log('\ndonalingo (bản có tài khoản) đang chạy\n');
   console.log(`   Trên máy này:      http://localhost:${PORT}`);
   for (const list of Object.values(os.networkInterfaces())) {
@@ -263,3 +273,5 @@ server.listen(PORT, '0.0.0.0', () => {
   if (ADMIN_USERNAME) console.log(`   Quản trị viên được tạo từ biến môi trường: @${ADMIN_USERNAME}`);
   console.log('   Nhấn Ctrl + C để tắt.\n');
 });
+
+module.exports = server;

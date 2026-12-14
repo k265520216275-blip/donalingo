@@ -1,13 +1,97 @@
 {
   "name": "donalingo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "donalingo – sản phẩm thử nghiệm thiết kế và nghiên cứu: web học lý thuyết theo bài nhỏ dựa trên Duolingo, có tài khoản và quản trị thành viên",
-  "main": "server.js",
+  "main": "desktop/main.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "start:ca-nhan": "node -e \"process.env.DONALINGO_SINGLE=1;require('./server.js')\"",
+    "desktop": "electron .",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "Thomas Doan",
+  "homepage": "https://github.com/k265520216275-blip/donalingo",
+  "build": {
+    "appId": "vn.donalingo.app",
+    "productName": "donalingo",
+    "copyright": "© 2026 Thomas Doan",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "server.js",
+      "package.json",
+      "public/**/*",
+      "desktop/**/*",
+      "build/icon.png",
+      "!data/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "donalingo",
+      "artifactName": "donalingo-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "donalingo-${version}-portable.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.education",
+      "icon": "build/icon.png",
+      "artifactName": "donalingo-${version}-mac-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Education",
+      "icon": "build/icon.png",
+      "artifactName": "donalingo-${version}-linux.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "k265520216275-blip",
+        "repo": "donalingo",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/k265520216275-blip/donalingo.git"
   }
 }

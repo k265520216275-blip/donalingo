@@ -57,6 +57,39 @@ Trên Windows có thể nhấp đúp `start.bat`. Sau đó mở <http://localhos
 - **Tài khoản đầu tiên đăng ký ngay trên máy chủ (localhost) sẽ là quản trị viên.** Hãy tự đăng ký trước khi cho người khác vào.
 - Máy khác cùng mạng Wi‑Fi/LAN vào bằng địa chỉ `http://<IP-máy-chủ>:8081` hiện trong cửa sổ dòng lệnh.
 
+## Bản phần mềm cho một người (không cần cài Node.js)
+
+Phần mềm donalingo chạy ngay trên máy cá nhân trong một cửa sổ riêng: **không đăng nhập, không cần Internet**, tiến độ lưu trên chính máy đó.
+
+**Tải về:** vào trang [Releases](https://github.com/k265520216275-blip/donalingo/releases) và chọn tệp hợp với máy:
+
+| Hệ điều hành | Tệp | Cách dùng |
+|---|---|---|
+| Windows 10/11 (64-bit) | `donalingo-Setup-x.y.z.exe` | Bộ cài đặt: tạo lối tắt ngoài màn hình và trong menu Start |
+| Windows 10/11 (64-bit) | `donalingo-x.y.z-portable.exe` | Bản chạy luôn, không cần cài (chép vào USB được) |
+| macOS | `donalingo-x.y.z-mac-*.dmg` | Kéo vào thư mục Applications |
+| Linux | `donalingo-x.y.z-linux.AppImage` | Cấp quyền chạy rồi mở |
+
+- Phần mềm chưa ký số, nên lần đầu mở Windows có thể hiện "Windows protected your PC": bấm **More info → Run anyway**. macOS: nhấp chuột phải vào ứng dụng → **Open**.
+- Tiến độ học lưu ở `%APPDATA%\donalingo\data` (Windows), `~/Library/Application Support/donalingo/data` (macOS), `~/.config/donalingo/data` (Linux). Gỡ phần mềm không xoá thư mục này.
+- **Cài đặt → Phong cách**: chọn **Bento** (mặc định) hoặc **Donalingo gốc**.
+
+**Tự đóng gói từ mã nguồn** (cần Node.js 20 trở lên):
+
+```bash
+npm install
+npm run desktop     # chạy thử trong cửa sổ phần mềm
+npm run dist:win    # tạo bộ cài và bản portable cho Windows trong thư mục dist/
+```
+
+Trên macOS dùng `npm run dist:mac`, trên Linux dùng `npm run dist:linux`. Khi đẩy thẻ phiên bản lên GitHub (ví dụ `git tag v1.1.0 && git push origin v1.1.0`), GitHub Actions tự đóng gói cả ba hệ điều hành và đăng lên Releases.
+
+Không cần phần mềm mà chỉ muốn bản web một người trên máy: `npm run start:ca-nhan` rồi mở <http://localhost:8081>.
+
+## Giao diện Bento
+
+Phong cách Bento (theo bộ "bento" của ScreenBench) nằm trong tệp riêng `public/theme-bento.css`, nạp sau `public/styles.css` và chỉ ghi đè: nền xám đá, khối màu tím oải hương, vàng nghệ, xanh chanh, nút đen dạng viên thuốc, thanh menu điện thoại nổi màu đen. Giao diện donalingo gốc vẫn nguyên trong `styles.css`; đổi qua lại trong **Cài đặt → Phong cách**.
+
 ## Chia sẻ qua Internet
 
 `chia-se-internet.bat` chạy máy chủ và mở một đường hầm Cloudflare (cần cài `cloudflared`), cho ra địa chỉ dạng `https://….trycloudflare.com`. Địa chỉ này đổi mỗi lần chạy lại, và máy chủ phải bật thì người khác mới vào được.

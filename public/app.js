@@ -82,7 +82,9 @@ let saveTimer = null;
 async function loadMe() {
   const r = await fetch('/api/me', { cache: 'no-store' });
   if (r.status === 401) { toLogin(); return false; }
-  const j = await r.json(); ME = j.user; pendingCount = j.pending || 0;
+  const j = await r.json(); ME = j.user; ME.single = !!j.single; pendingCount = j.pending || 0;
+  // bản cá nhân: không có tài khoản nên ẩn khung Tài khoản trong Cài đặt
+  if (ME.single) { const ab = document.querySelector('.account-box'); if (ab) ab.hidden = true; }
   return true;
 }
 async function loadState() {
@@ -985,7 +987,7 @@ $('#openSettings').addEventListener('click', () => {
   $('#goalSelect').value = String(S.settings.goal);
   $('#accountName').textContent = ME ? `${ME.name} · @${ME.username}${ME.role === 'admin' ? ' · quản trị viên' : ''}` : '';
   $('#saveInfo').textContent = serverOnline
-    ? 'Tiến độ được lưu theo tài khoản trên máy chủ.'
+    ? (ME?.single ? 'Tiến độ được lưu ngay trên máy tính này.' : 'Tiến độ được lưu theo tài khoản trên máy chủ.')
     : 'Không kết nối được máy chủ – tiến độ tạm lưu trong trình duyệt. Hãy chạy start.bat để lưu vào máy chủ.';
   settingsDlg.showModal();
 });
