@@ -67,11 +67,13 @@ Phần mềm donalingo chạy ngay trên máy cá nhân trong một cửa sổ r
 |---|---|---|
 | Windows 10/11 (64-bit) | `donalingo-Setup-x.y.z.exe` | Bộ cài đặt: tạo lối tắt ngoài màn hình và trong menu Start |
 | Windows 10/11 (64-bit) | `donalingo-x.y.z-portable.exe` | Bản chạy luôn, không cần cài (chép vào USB được) |
-| macOS | `donalingo-x.y.z-mac-*.dmg` | Kéo vào thư mục Applications |
+| macOS (chip Apple M) | `donalingo-x.y.z-mac-arm64.dmg` | Kéo vào thư mục Applications |
+| macOS (chip Intel) | `donalingo-x.y.z-mac-x64.dmg` | Kéo vào thư mục Applications |
 | Linux | `donalingo-x.y.z-linux.AppImage` | Cấp quyền chạy rồi mở |
 
 - Phần mềm chưa ký số, nên lần đầu mở Windows có thể hiện "Windows protected your PC": bấm **More info → Run anyway**. macOS: nhấp chuột phải vào ứng dụng → **Open**.
 - Tiến độ học lưu ở `%APPDATA%\donalingo\data` (Windows), `~/Library/Application Support/donalingo/data` (macOS), `~/.config/donalingo/data` (Linux). Gỡ phần mềm không xoá thư mục này.
+- **Cập nhật:** mỗi lần mở, phần mềm kiểm tra trang Releases. Bản cài đặt Windows và Linux tự tải bản mới trong nền rồi hỏi khởi động lại (hoặc tự cài khi đóng phần mềm). Bản portable và macOS chỉ báo có bản mới và mở trang tải về. Tiến độ học không mất khi cập nhật.
 - **Cài đặt → Phong cách**: chọn **Bento** (mặc định) hoặc **Donalingo gốc**.
 
 **Tự đóng gói từ mã nguồn** (cần Node.js 20 trở lên):
@@ -82,7 +84,7 @@ npm run desktop     # chạy thử trong cửa sổ phần mềm
 npm run dist:win    # tạo bộ cài và bản portable cho Windows trong thư mục dist/
 ```
 
-Trên macOS dùng `npm run dist:mac`, trên Linux dùng `npm run dist:linux`. Khi đẩy thẻ phiên bản lên GitHub (ví dụ `git tag v1.1.0 && git push origin v1.1.0`), GitHub Actions tự đóng gói cả ba hệ điều hành và đăng lên Releases.
+Trên macOS dùng `npm run dist:mac`, trên Linux dùng `npm run dist:linux`. **Phát hành bản cập nhật:** sửa `"version"` trong `package.json` (ví dụ `1.2.0`), commit, rồi đẩy thẻ cùng số: `git tag v1.2.0 && git push origin main v1.2.0`. GitHub Actions tự đóng gói cả ba hệ điều hành, đăng lên Releases, và phần mềm trên máy người dùng nhận bản mới ở lần mở tiếp theo.
 
 Không cần phần mềm mà chỉ muốn bản web một người trên máy: `npm run start:ca-nhan` rồi mở <http://localhost:8081>.
 

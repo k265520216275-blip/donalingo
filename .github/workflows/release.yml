@@ -43,4 +43,5 @@ jobs:
             dist/*.exe
             dist/*.dmg
             dist/*.AppImage
+            dist/*.zip
           if-no-files-found: ignore
