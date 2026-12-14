@@ -1,6 +1,6 @@
 {
   "name": "donalingo",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "private": true,
   "description": "donalingo – sản phẩm thử nghiệm thiết kế và nghiên cứu: web học lý thuyết theo bài nhỏ dựa trên Duolingo, có tài khoản và quản trị thành viên",
   "main": "desktop/main.js",

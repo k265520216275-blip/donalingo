@@ -17,7 +17,6 @@
   --pri: light-dark(#121214, #d8ee2e); --pri-t: light-dark(#ffffff, #121214);
   --green-bg: light-dark(#dcf2e4, #173126); --green-t: light-dark(#1d7446, #6fd19c);
   --red-bg: light-dark(#fbe3e0, #3a1d1b); --red-t: light-dark(#b1342c, #ff8f86);
-  --blue-bg: var(--lime); --blue-d: var(--ink);
   --radius: 24px;
   --font: "Segoe UI Variable Display", "Segoe UI", "Nunito", system-ui, -apple-system, Roboto, sans-serif;
   accent-color: var(--ink);
@@ -126,8 +125,12 @@ progress.bar.gold { --bar: var(--amb); }
 .mbtn[aria-pressed="true"] { border-color: var(--ink); background: var(--lime); color: var(--ink); box-shadow: none; }
 .token.right, .mbtn.done { box-shadow: none; }
 .pal { border-radius: 999px; }
-.review-item, .notes-card, .tipbox, .gitem, .flow li, .table-wrap, .rstat { border-radius: 20px; }
-.tipbox { background: var(--amb); color: var(--ink); border: 0; }
+.review-item, .notes-card, .gitem, .flow li, .table-wrap, .rstat { border-radius: 20px; }
+/* Mẹo nhớ: chỉ ô lời thoại thành khối vàng nghệ, chữ luôn đen mực (cả chế độ tối) */
+.bubble, .bubble::before { background: var(--amb); border-color: transparent; }
+.bubble { color: var(--ink); border-radius: 20px; }
+.bubble :is(b, strong, mark, a, span) { color: var(--ink); }
+.bubble mark { background: rgb(255 255 255 / .55); }
 .rstat { border: 0; }
 .result-stats .rstat:nth-child(1) { background: var(--lime); color: var(--ink); }
 .result-stats .rstat:nth-child(2) { background: var(--lav); color: var(--ink); }
@@ -156,3 +159,12 @@ dialog { border-radius: 28px; box-shadow: none; }
 .node-wrap[style*="--purple)"] { --uc: var(--lav);  --ud: #7d6fdc; }
 .node-wrap[style*="--teal)"]   { --uc: var(--mint); --ud: #5fae95; }
 .node-wrap[style*="--red)"]    { --uc: var(--pink); --ud: #d276b4; }
+
+/* Công thức, lưu ý: khối xanh trời nhạt, chữ theo chế độ sáng/tối */
+.formula, .note { background: light-dark(color-mix(in srgb, var(--sky) 45%, #fff), #1f2c3b); color: var(--text); border-radius: 20px; }
+/* nhãn chọn đang bật: chữ phụ bên trong (số câu…) theo màu nhãn */
+.chip input:checked + span :is(.muted, small) { color: inherit; opacity: .75; }
+/* nhãn chương đang xem ở Sổ tay (màu gán trực tiếp trong mã) */
+.chips a.chip span[aria-current] { background: var(--text) !important; color: var(--bg) !important; border-color: transparent !important; }
+/* thanh thành tích: biểu tượng giữ màu, con số theo màu chữ chính cho dễ đọc */
+.stat b { color: var(--text); }
