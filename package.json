@@ -10,7 +10,8 @@
     "desktop": "electron .",
     "dist:win": "electron-builder --win",
     "dist:mac": "electron-builder --mac",
-    "dist:linux": "electron-builder --linux"
+    "dist:linux": "electron-builder --linux",
+    "dist:store": "node scripts/dong-goi-store.js"
   },
   "engines": {
     "node": ">=20"
@@ -29,6 +30,9 @@
     "directories": {
       "output": "dist",
       "buildResources": "build"
+    },
+    "toolsets": {
+      "winCodeSign": "1.1.0"
     },
     "files": [
       "server.js",
@@ -104,7 +108,20 @@
         "repo": "donalingo",
         "releaseType": "release"
       }
-    ]
+    ],
+    "appx": {
+      "identityName": "ThomasDoan.donalingo",
+      "publisher": "CN=D156B5D2-F9F2-4A47-BB38-972F66471F1D",
+      "publisherDisplayName": "Thomas Doan",
+      "displayName": "donalingo",
+      "applicationId": "donalingo",
+      "languages": [
+        "vi-VN"
+      ],
+      "backgroundColor": "transparent",
+      "showNameOnTiles": false,
+      "artifactName": "donalingo-${version}-store.${ext}"
+    }
   },
   "repository": {
     "type": "git",

@@ -16,6 +16,7 @@ Thư mục `web-tai-khoan` là bản chính, đang phát triển tiếp: bản w
 | `public/models3d/` | 39 mô hình 3D (three.js) của môn Khoa học Trái Đất |
 | `desktop/main.js`, `preload.js` | Bản phần mềm: khởi động máy chủ trong Electron, nơi lưu tiến độ, tự cập nhật |
 | `.github/workflows/release.yml` | Đóng gói Windows/macOS/Linux và phát hành khi đẩy thẻ `v*` |
+| `scripts/dong-goi-store.js`, `build/appx/` | Gói Microsoft Store (MSIX) và biểu tượng ô gạch; quy trình nộp ở `PHAT-HANH-STORE.md`, chính sách `CHINH-SACH-RIENG-TU.md` |
 | `README.md`, `HUONG-DAN.md` | Hướng dẫn cho người dùng; `CODE_SIGNING.md`, `THIRD-PARTY-NOTICES.md`, `LICENSE` |
 
 ### Lệnh hay dùng
@@ -28,6 +29,7 @@ Thư mục `web-tai-khoan` là bản chính, đang phát triển tiếp: bản w
 - Đóng gói Windows trên máy: `npm run dist:win` → `dist/donalingo-Setup-<phiên bản>.exe`, `dist/win-unpacked/`.
 - Cài lặng vào ổ D (đè bản cũ, giữ biểu tượng Desktop): tắt `D:\donalingo\donalingo.exe` trước, rồi chạy
   `donalingo-Setup-<phiên bản>.exe /S /D=D:\donalingo` (`/D` phải đứng cuối, không có dấu nháy).
+- Gói Microsoft Store: `npm run dist:store` (gói thử cài trên máy: `npm run dist:store -- --thu`), xem `PHAT-HANH-STORE.md`.
 
 ### Phát hành một phiên bản
 1. Tăng `version` trong `package.json` (sửa lỗi: số cuối; tính năng: số giữa).
@@ -37,6 +39,7 @@ Thư mục `web-tai-khoan` là bản chính, đang phát triển tiếp: bản w
 5. Kiểm tra kết quả: máy chưa có `gh`, dùng API công khai
    `curl -s https://api.github.com/repos/k265520216275-blip/donalingo/actions/runs?per_page=1`.
 6. Máy đã cài bộ cài Windows tự nhận bản mới ở lần mở sau. Muốn cập nhật ngay máy này thì đóng gói và cài lặng như trên.
+7. Bản Microsoft Store (khi đã có tài khoản): `npm run dist:store` rồi nộp tệp `.appx` trên Partner Center (`PHAT-HANH-STORE.md`).
 
 ### Kiểm tra trước khi phát hành
 - `node --check server.js public/app.js` sau mỗi lần sửa JS.
@@ -264,3 +267,10 @@ Thư mục `web-tai-khoan` là bản chính, đang phát triển tiếp: bản w
 - Bản đồ thật từ Natural Earth thay cho lưới thô 10°; `isLand` tra trên mặt nạ thật.
 - Đánh dấu Hà Nội (ngôi sao đỏ viền vàng), Hoàng Sa và Trường Sa (cụm chấm đảo trong vòng nét đứt), không ghi chữ.
 - Đã thử bản viết bằng Rust (máy chủ Rust + WebView2, tệp .exe 5 MB) rồi xoá theo yêu cầu; bộ công cụ Rust bản GNU vẫn còn trên máy.
+
+### Đợt 20: gói Microsoft Store để không bị Smart App Control chặn
+- Smart App Control chặn mọi tệp .exe chưa ký và không có nút "Vẫn chạy". Hướng chọn: nộp bản MSIX lên Microsoft Store (Store ký thay), song song vẫn chờ SignPath cho bản GitHub.
+- `package.json`: đích `appx` (tên gói, nhà phát hành còn là chỗ trống `THAY-BANG-…`, lấy từ Partner Center → Product identity), `toolsets.winCodeSign = 1.1.0` (bộ công cụ Windows SDK 10.0.26100).
+- `build/appx/`: ô gạch Store vẽ từ `build/icon.png`. Không dùng ảnh `targetsize-*` vì khi có chúng electron-builder gọi thêm `makepri.exe`.
+- `makeappx.exe` chạy từ bộ nhớ đệm electron-builder báo lỗi side-by-side ("spawn UNKNOWN") trên Windows 11 26H2; chép sang thư mục thường thì chạy được, nên `scripts/dong-goi-store.js` chép rồi đặt `ELECTRON_BUILDER_WINDOWS_KITS_PATH`.
+- Bản Store (`process.windowsStore`) không tự cập nhật từ GitHub. Gói chưa ký không cài được vì có tệp .exe; thử trên máy bằng Chế độ nhà phát triển + `Add-AppxPackage -Register`.

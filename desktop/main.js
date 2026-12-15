@@ -105,10 +105,12 @@ function createWindow(port) {
 /* ---------- Cập nhật phiên bản mới từ GitHub Releases ----------
    Bộ cài Windows và AppImage Linux: tự tải trong nền, hỏi khởi động lại (hoặc tự cài khi đóng phần mềm).
    Bản portable và macOS (chưa ký số nên không tự cài được): chỉ báo có bản mới và mở trang tải về.
-   Không có mạng hoặc GitHub lỗi: im lặng, lần mở sau kiểm tra lại. */
+   Không có mạng hoặc GitHub lỗi: im lặng, lần mở sau kiểm tra lại.
+   Bản Microsoft Store (MSIX): bỏ qua, Store tự cập nhật. */
 const RELEASES_URL = 'https://github.com/k265520216275-blip/donalingo/releases/latest';
 function setupUpdates() {
   if (!app.isPackaged) return; // chạy thử từ mã nguồn: không kiểm tra
+  if (process.windowsStore) return; // bản Microsoft Store: Store tự cập nhật, không tải từ GitHub
   const { autoUpdater } = require('electron-updater');
   const { dialog } = require('electron');
   const portable = !!process.env.PORTABLE_EXECUTABLE_DIR;
