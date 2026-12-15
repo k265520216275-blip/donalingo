@@ -11,7 +11,7 @@ Bản Store do Microsoft ký, nên Smart App Control và SmartScreen không ch�
    - `Package/Identity/Publisher` → `publisher` (dạng `CN=XXXXXXXX-XXXX-…`, thay `CN=THAY-BANG-Package-Identity-Publisher`)
    - `Package/Properties/PublisherDisplayName` → `publisherDisplayName`
 
-Đã làm (15/12/2026): tài khoản nhà phát triển cá nhân, giữ tên **donalingo** (Store ID `9N8MDG53WVMD`, https://apps.microsoft.com/detail/9N8MDG53WVMD), điền Product identity vào `package.json`. Phải nộp bản đầu tiên trước giữa tháng 3/2027, quá 3 tháng sẽ mất tên.
+Đã làm (15/12/2026): tài khoản nhà phát triển cá nhân, giữ tên **donalingo** (Store ID `9N8MDG53WVMD`, https://apps.microsoft.com/detail/9N8MDG53WVMD), điền Product identity vào `package.json`. Đã nộp bản 1.3.0 để duyệt ngày 15/12/2026 (Submission 1): miễn phí, mọi thị trường, Education → Study aids, độ tuổi 3+, trang giới thiệu tiếng Việt lấy từ `store/MO-TA-STORE.md` và `store/anh/`.
 
 ## Mỗi lần phát hành
 
