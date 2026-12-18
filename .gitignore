@@ -4,3 +4,6 @@ node_modules/
 .env
 dist/
 ho-so-signpath.md
+mobile/www/
+android/
+assets/

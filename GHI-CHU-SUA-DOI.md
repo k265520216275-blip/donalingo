@@ -274,3 +274,11 @@ Thư mục `web-tai-khoan` là bản chính, đang phát triển tiếp: bản w
 - `build/appx/`: ô gạch Store vẽ từ `build/icon.png`. Không dùng ảnh `targetsize-*` vì khi có chúng electron-builder gọi thêm `makepri.exe`.
 - `makeappx.exe` chạy từ bộ nhớ đệm electron-builder báo lỗi side-by-side ("spawn UNKNOWN") trên Windows 11 26H2; chép sang thư mục thường thì chạy được, nên `scripts/dong-goi-store.js` chép rồi đặt `ELECTRON_BUILDER_WINDOWS_KITS_PATH`.
 - Bản Store (`process.windowsStore`) không tự cập nhật từ GitHub. Gói chưa ký không cài được vì có tệp .exe; thử trên máy bằng Chế độ nhà phát triển + `Add-AppxPackage -Register`.
+
+### Đợt 21: tệp APK cho Android (dựng trên GitHub Actions)
+- Máy không cài Java hay Android SDK: APK dựng trên máy chủ GitHub bằng `.github/workflows/android.yml` (chạy tay ở tab Actions, hoặc tự chạy khi đẩy thẻ `v*` và gắn APK vào Releases).
+- `mobile/build.js` chép `public/` sang `mobile/www/` (không sửa `public/`), chèn `mobile/shim.js` vào đầu `index.html`, đổi "máy tính này" thành "điện thoại này", thay `login.html` bằng trang chuyển thẳng vào ứng dụng.
+- `mobile/shim.js` trả lời `/api/me`, `/api/progress`, `/api/profile` ngay trong ứng dụng như bản cá nhân (`single: true`); tiến độ và tên lưu trong localStorage của ứng dụng. Mọi `/api/*` khác trả 404.
+- `capacitor.config.json`: appId `com.thomasdoan.donalingo`, webDir `mobile/www`. Gói Capacitor 7 chỉ cài trong lúc dựng (`--no-save`), `package.json` không đổi; `android/`, `assets/`, `mobile/www/` nằm trong `.gitignore`.
+- APK là bản ký debug: mỗi lần dựng có khoá khác, nên cài bản mới phải gỡ bản cũ (mất tiến độ). Muốn cập nhật đè thì cần khoá ký cố định đặt trong GitHub Secrets.
+- Sửa `public/` xong thì dựng lại APK; kiểm tra nhanh trên máy bằng `node mobile/build.js` rồi mở `mobile/www` qua một máy chủ tệp tĩnh ở cỡ màn hình điện thoại.
